@@ -174,7 +174,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .stage{position:relative;margin-top:clamp(64px,9vw,110px);perspective:2200px;padding-bottom:clamp(40px,8vw,90px)}
 .stage__halo{position:absolute;left:8%;right:8%;top:6%;height:72%;background:radial-gradient(ellipse,rgba(139,124,255,.5),rgba(139,124,255,0) 70%);filter:blur(60px);z-index:-1;pointer-events:none}
 .device{position:relative;border-radius:22px;background:var(--surface);border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 160px rgba(0,0,0,.8),0 0 0 1px rgba(139,124,255,.06),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;transform-origin:50% 0;transform:rotateX(var(--tilt,0deg)) scale(var(--scale,1));will-change:transform;text-align:left}
-.js .device{--tilt:16deg;--scale:.94}
+.js .device{--tilt:0deg;--scale:1}
 .device__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:#0C0D15}
 .device__dots{display:flex;gap:7px}
 .device__dots i{width:11px;height:11px;border-radius:50%;background:#2B2C38}
@@ -2788,3 +2788,24 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
   .plans__meer .compare__table tbody th{font-size:15px}
   .plans__meer .compare__hint{display:none}
 }
+
+/* 11 dec: maandbedrag altijd zichtbaar; vergelijking als duidelijke knop-kaart */
+.kosten-blok{padding:22px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.02)}
+.kosten-blok__kop{font-family:var(--f-display);font-weight:600;font-size:19px;color:var(--text);margin-bottom:14px}
+.kosten-blok .plans__foot{margin-top:0}
+.plans__meer .compare{border-color:rgba(139,124,255,.35);background:linear-gradient(120deg,rgba(139,124,255,.10),rgba(125,211,252,.06))}
+.compare summary.compare__knop{min-height:84px;padding:16px 22px;gap:18px}
+.compare__txt{display:flex;flex-direction:column;gap:3px}
+.compare__txt b{font-family:var(--f-display);font-size:19px;color:var(--text)}
+.compare__txt small{font-size:14.5px;font-weight:400;color:var(--text-2)}
+.compare__pil{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:15px}
+.compare__pil svg{color:currentColor !important}
+.compare__dicht{display:none}
+.compare[open] .compare__open{display:none}
+.compare[open] .compare__dicht{display:inline}
+.compare[open] .compare__pil svg{transform:rotate(180deg)}
+@media (max-width:600px){.compare summary.compare__knop{flex-direction:column;align-items:flex-start}.compare__pil{align-self:stretch;justify-content:center}}
+/* Brede schermen: de inhoud gebruikt meer van de breedte */
+@media (min-width:1280px){:root{--max:min(1400px,92vw)}}
+@media (min-width:1700px){:root{--max:1520px}}
+@media (min-width:2200px){:root{--max:1680px}}

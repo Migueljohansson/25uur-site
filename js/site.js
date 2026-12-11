@@ -364,12 +364,7 @@ function afspraakPostKoppen(basis) {
     if (header) header.classList.toggle("is-scrolled", y > 10);
     if (bar) bar.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
 
-    if (device && !reduce) {
-      var r = device.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
-      device.style.setProperty("--tilt", (16 * (1 - p)).toFixed(2) + "deg");
-      device.style.setProperty("--scale", (0.94 + 0.06 * p).toFixed(4));
-    }
+    // 11 dec 2026: het dashboard staat altijd recht en op volle breedte (geen kanteling meer; eigenaar vond het half af ogen).
     if (steps3) {
       var s = steps3.getBoundingClientRect();
       var lp = Math.min(1, Math.max(0, (vh * 0.8 - s.top) / (s.height + vh * 0.3)));
