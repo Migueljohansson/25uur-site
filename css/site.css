@@ -2846,3 +2846,6 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
 .footer__sources ol a{padding:5px 0;line-height:1.6}
 /* Gekozen doelgroep: wit op een iets diepere paars (contrast ≥ 4,5) */
 html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-personeel:checked) .hero-doel__optie[for=doel-personeel],html[data-doelgroep="zzp"] .hero-doel__optie[for=doel-zzp],html[data-doelgroep="personeel"] .hero-doel__optie[for=doel-personeel]{background:#6252DB}
+/* Kop bovenaan: geen verlooptekst (background-clip:text viel in sommige browsers weg, waardoor "een uur bij." onzichtbaar was). Vaste kleur, altijd zichtbaar. */
+.hero__title .shine{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#BDB5FF;-webkit-text-fill-color:#BDB5FF;animation:none}
+.shine{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#BDB5FF;-webkit-text-fill-color:#BDB5FF;animation:none!important}
