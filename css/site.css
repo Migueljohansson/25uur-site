@@ -2921,3 +2921,10 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
 #kantoor .kd-lijst--wie{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (min-width:901px) and (max-width:1180px){.modes__list .mode__tip{font-size:12px;letter-spacing:0;padding:3px 7px}}
 @media (min-width:900px){.vk-team__rij:has(>li:nth-child(12):last-child){grid-template-columns:repeat(6,56px)}}
+/* Pakketkaarten: "Alles van ..., plus:" boven de 5 upgrades (11 dec 2026) */
+.plan__plus{margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--text-1)}
+.plan__plus+.ticks{margin-top:10px}
+.plan__lijst{display:flex;flex-direction:column;flex:1}
+.plan__lijst .plan__plus{margin-top:16px}
+.plan__lijst>.ticks{flex:none}
+@supports (grid-template-rows:subgrid){@media (min-width:1181px){.plan>.plan__lijst{align-self:start}}}
