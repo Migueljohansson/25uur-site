@@ -5,7 +5,8 @@
  * app/lib/kantoor-iso.ts): een isometrisch kantoor met afdelingen, schermen die oplichten en poppetjes met het
  * gezicht van de medewerker (img/team/<slug>-128.webp).
  * Kantoor v2 (10 dec 2026): rijkere kamers, zachte lichtbundels, een echte koffiekamer, het Brein als boekenwand,
- * serverkasten bij Kwaliteit. Lopen gaat met een natuurlijke gang: route om meubels heen (A* op een raster),
+ * serverkasten bij Kwaliteit. Kamers zoals in de app (app/lib/kantoor-iso.ts, HQ): rechtsvoor "Personeel en inkoop"
+ * met Petra, Ivo en Wout; Kwaliteit met Tessa en Waakhond Willem. Lopen gaat met een natuurlijke gang: route om meubels heen (A* op een raster),
  * ronde bochten, optrekken en afremmen, wiegen per pas, beentjes en armen die meebewegen, kijkrichting, af en toe
  * even stilstaan. Alles met transform (één requestAnimationFrame-lus, alleen als er iets beweegt).
  * Respecteert prefers-reduced-motion (stil beeld), heeft een knop om de animaties uit te zetten en staat stil buiten beeld.
@@ -35,7 +36,7 @@
     { id: "jij", naam: "Jouw bureau", i: 2, j: 1 },
     { id: "administratie", naam: "Administratie", i: 0, j: 2 },
     { id: "brein", naam: "Brein", i: 1, j: 2 },
-    { id: "entree", naam: null, i: 2, j: 2 }
+    { id: "personeel", naam: "Personeel en inkoop", i: 2, j: 2 }
   ].map(function (k) { return { id: k.id, naam: k.naam, x0: b0(k.i), y0: b0(k.j), x1: b0(k.i) + KAMER, y1: b0(k.j) + KAMER, links: k.i === 0, rechts: k.j === 0 }; });
   var K = {}; KAMERS.forEach(function (k) { K[k.id] = k; });
   var VLOER = { x0: -RAND, y0: -RAND, x1: b0(2) + KAMER + RAND, y1: b0(2) + KAMER + RAND };
@@ -71,7 +72,7 @@
 
   // ── Het team ──
   var team = [
-    { id: "karel", rol: "Beantwoordt elke aanvraag binnen een paar minuten, ook ’s avonds.", pak: "solo", naam: "Karel", vol: "Karel Klantenservice", slug: "karel-klantenservice", kamer: "klantcontact", kleur: "#0F766E", staat: "bezig", wat: "beantwoordt een bericht", kort: "Antwoord typen" },
+    { id: "karel", rol: "Beantwoordt elke aanvraag, meestal binnen een paar minuten, ook ’s avonds.", pak: "solo", naam: "Karel", vol: "Karel Klantenservice", slug: "karel-klantenservice", kamer: "klantcontact", kleur: "#0F766E", staat: "bezig", wat: "beantwoordt een bericht", kort: "Antwoord typen" },
     { id: "pieter", rol: "Plant afspraken binnen jouw werktijden en herinnert de klant.", pak: "plus", naam: "Pieter", vol: "Pieter Planning", slug: "pieter-planning", kamer: "klantcontact", kleur: "#6B4E71", staat: "bezig", wat: "plant een afspraak", kort: "Afspraak plannen" },
     { id: "rosa", rol: "Vraagt na de klus hoe het ging, en om een review als de klant blij is.", pak: "plus", naam: "Rosa", vol: "Rosa Review", slug: "rosa-review", kamer: "klantcontact", kleur: "#9A6B6B", staat: "pauze", wat: "staat op pauze", kort: "Pauze" },
     { id: "olivia", rol: "Rekent met jouw prijzen en zet de offerte voor je klaar.", pak: "solo", naam: "Olivia", vol: "Olivia Offerte", slug: "olivia-offerte", kamer: "verkoop", kleur: "#3D5A80", staat: "wacht", wat: "offerte wacht op jouw goedkeuring", kort: "Wacht op jou" },
@@ -83,16 +84,16 @@
     { id: "tessa", rol: "Test je team als nepklant en geeft een rapportcijfer.", pak: "pro", naam: "Tessa", vol: "Tessa Testklant", slug: "tessa-testklant", kamer: "kwaliteit", kleur: "#6B6F76", staat: "klaar", wat: "wacht op de volgende testronde", kort: "Klaar" },
     { id: "bob", rol: "Verwerkt je bonnetjes, zet het btw-overzicht klaar en ziet wat betaald is.", pak: "pro", naam: "Bob", vol: "Bob Boekhouder", slug: "bob-boekhouder", kamer: "administratie", kleur: "#3D4F7A", staat: "bezig", wat: "verwerkt een bonnetje", kort: "Bon verwerken" },
     { id: "mila", rol: "Maakt posts van je klussen en zet antwoorden op reviews klaar.", pak: "plus", naam: "Mila", vol: "Mila Marketing", slug: "mila-marketing", kamer: "verkoop", kleur: "#B08A3A", staat: "bezig", wat: "maakt een post van de badkamerklus", kort: "Post maken" },
-    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "plus", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "kwaliteit", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
-    { id: "petra", rol: "Maakt roosters, regelt verlofaanvragen en houdt de uren bij.", pak: "pro", naam: "Petra", vol: "Petra Personeel", slug: "petra-personeel", kamer: "kwaliteit", kleur: "#2F6B6B", staat: "klaar", wat: "heeft het rooster van volgende week klaar", kort: "Klaar" },
+    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "plus", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "personeel", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
+    { id: "petra", rol: "Maakt roosters, regelt verlofaanvragen en houdt de uren bij.", pak: "pro", naam: "Petra", vol: "Petra Personeel", slug: "petra-personeel", kamer: "personeel", kleur: "#2F6B6B", staat: "klaar", wat: "heeft het rooster van volgende week klaar", kort: "Klaar" },
     { id: "vera", rol: "Benadert nieuwe klanten uit jouw lijst, na jouw akkoord.", pak: "hq", naam: "Vera", vol: "Vera Verkoop", slug: "vera-verkoop", kamer: "verkoop", kleur: "#0E6E6E", staat: "bezig", wat: "zet een bericht klaar voor jouw akkoord", kort: "Nieuwe klant benaderen" },
-    { id: "wout", rol: "Bereidt elke klus voor: materiaal, planning en overdracht naar je ploegen.", pak: "hq", naam: "Wout", vol: "Wout Werkvoorbereiding", slug: "wout-werkvoorbereiding", kamer: "kwaliteit", kleur: "#C2702E", staat: "bezig", wat: "zet de klus van dinsdag klaar", kort: "Klus voorbereiden" }
+    { id: "wout", rol: "Maakt per klus een werkbriefje: wat, wie er staat ingepland en welk materiaal er is of mist. Hij bestelt en plant niet zelf.", pak: "hq", naam: "Wout", vol: "Wout Werkvoorbereiding", slug: "wout-werkvoorbereiding", kamer: "personeel", kleur: "#C2702E", staat: "bezig", wat: "maakt het werkbriefje voor dinsdag", kort: "Werkbriefje maken" }
   ];
   var start = JSON.parse(JSON.stringify(team));
 
   // Bureaus: per kamer op een rij, gecentreerd (zoals in de app). Hoogstens 4 per kamer (dan smallere bureaus); Willem heeft geen bureau.
   var BUREAU = {};
-  ["klantcontact", "verkoop", "administratie", "kwaliteit"].forEach(function (kid) {
+  ["klantcontact", "verkoop", "administratie", "kwaliteit", "personeel"].forEach(function (kid) {
     var k = K[kid], hier = team.filter(function (t) { return t.kamer === kid && t.id !== "willem"; });
     var b = hier.length >= 4 ? 1.22 : 1.6, tus = hier.length >= 4 ? 0.2 : hier.length === 3 ? 0.35 : 1.1, breed = hier.length * b + (hier.length - 1) * tus, x = k.x0 + (KAMER - breed) / 2;
     hier.forEach(function (t, n) { var bx = x + n * (b + tus); BUREAU[t.id] = { x: bx, y: k.y0 + 1.5, b: b, d: 0.85, stoel: [bx + b / 2, k.y0 + 1.5 + 1.45], schermen: 1 }; });
@@ -115,7 +116,7 @@
   };
   // Willem snuffelt rond: gangen, de serverkasten van Kwaliteit, de bar.
   var RONDJE = [[kw.x0 + 4.45, kw.y0 + 5.55], [GANG_X[2], 3], [GANG_X[1], 10.2], [10.2, GANG_X[2]], [kk.x0 + 5.45, kk.y0 + 1.7], [17, GANG_X[2]],
-    [K.entree.x0 + 3, K.entree.y0 + 3], [K.brein.x0 + 4.6, K.brein.y1 - 0.7], [GANG_X[2], 16.5], [kw.x0 + 2.6, kw.y0 + 4.3], [3.2, GANG_X[1]]];
+    [K.personeel.x0 + 3, K.personeel.y0 + 4.4], [K.brein.x0 + 4.6, K.brein.y1 - 0.7], [GANG_X[2], 16.5], [kw.x0 + 2.6, kw.y0 + 4.3], [3.2, GANG_X[1]]];
   var WILLEM_STIL = [kw.x0 + 4.45, kw.y0 + 5.55];
 
   // ── Decor (één keer tekenen) ──
@@ -224,7 +225,7 @@
   }
   // Bij het dressoir in elke werkkamer kun je even iets pakken; in Verkoop en Administratie staat er een printer op.
   var DRESSOIR = {};
-  ["klantcontact", "verkoop", "administratie", "kwaliteit"].forEach(function (id) { var k = K[id]; DRESSOIR[id] = { p: [k.x0 + 1.1, k.y0 + 4.6], printer: id === "verkoop" || id === "administratie" }; });
+  ["klantcontact", "verkoop", "administratie", "kwaliteit", "personeel"].forEach(function (id) { var k = K[id]; DRESSOIR[id] = { p: [k.x0 + 1.1, k.y0 + 4.6], printer: id === "verkoop" || id === "administratie" }; });
 
   function koffiekamer(k) {
     var x = k.x0, y = k.y0, s = "";
@@ -278,7 +279,7 @@
     var volg = KAMERS.slice().sort(function (a, b) { return a.x0 + a.y0 - (b.x0 + b.y0) || a.x0 - b.x0; });
     volg.forEach(function (k) {
       s += '<polygon class="kd-kamer' + (k.id === "koffie" ? " kd-kamer--koffie" : "") + '" points="' + pts([[k.x0, k.y0, 0], [k.x1, k.y0, 0], [k.x1, k.y1, 0], [k.x0, k.y1, 0]]) + '"/>';
-      if (["leiding", "verkoop", "kwaliteit", "klantcontact", "administratie"].indexOf(k.id) >= 0) s += rond((k.x0 + k.x1) / 2, k.y0 + 2.8, 0, 3.1, 'fill="url(#kd-gloed)" class="kd-gloed" data-kd-gloed="' + k.id + '"');
+      if (["leiding", "verkoop", "kwaliteit", "klantcontact", "administratie", "personeel"].indexOf(k.id) >= 0) s += rond((k.x0 + k.x1) / 2, k.y0 + 2.8, 0, 3.1, 'fill="url(#kd-gloed)" class="kd-gloed" data-kd-gloed="' + k.id + '"');
       if (k.id === "koffie") s += rond((k.x0 + k.x1) / 2, (k.y0 + k.y1) / 2, 0, 2.8, 'fill="url(#kd-warm)" class="kd-gloed kd-gloed--warm"');
     });
     volg.forEach(function (k) {
@@ -288,7 +289,7 @@
       if (k.id === "leiding") {
         s += kleed(k.x0 + 0.9, k.y0 + 1.0, 4.2, 3.4) + kast(k.x0 + 1.2, k.y0 + 0.12, 3.6, 0.45, "x", 1.15, 2) + plant(k.x0 + 0.55, k.y0 + 0.55, true) + bureauSvg("bram");
       }
-      if (["verkoop", "kwaliteit", "klantcontact", "administratie"].indexOf(k.id) >= 0) {
+      if (["verkoop", "kwaliteit", "klantcontact", "administratie", "personeel"].indexOf(k.id) >= 0) {
         s += kleed(k.x0 + 0.3, k.y0 + 1.1, KAMER - 0.6, 2.55);
         s += dressoir(k.x0 + 0.15, k.y0 + 3.75, 0.5, 1.7, k.id === "verkoop" || k.id === "administratie");
         Object.keys(BUREAU).forEach(function (id) { var b = BUREAU[id]; if (id !== "bram" && id !== "jij" && b.x >= k.x0 && b.x < k.x1 && b.y >= k.y0 && b.y < k.y1) s += bureauSvg(id); });
@@ -311,21 +312,7 @@
         s += doos(k.x0 + 2.4, k.y0 + 2.75, 0, 1.6, 1.0, 0.6, ["kd-blad-top", "kd-blad-l", "kd-blad-r"]) + doos(k.x0 + 2.6, k.y0 + 2.95, 0.6, 0.45, 0.3, 0.08, ["kd-boekdicht-top", "kd-boekdicht-l", "kd-boekdicht-r"]);
         s += plant(k.x1 - 0.6, k.y1 - 0.6, true);
       }
-      if (k.id === "entree") {
-        s += kleed(k.x0 + 1.6, k.y0 + 1.6, KAMER - 3.2, KAMER - 3.2) + plant(k.x0 + 0.7, k.y0 + 0.7, true);
-        // Ontvangst: een balie met een scherm, en een zithoek op het kleed.
-        blok(k.x0 + 1.4, k.y0 + 0.5, 3.2, 0.7, 0.15);
-        s += rond(k.x0 + 3, k.y0 + 1.3, 0, 1.4, 'fill="url(#kd-warm)" class="kd-ledgloed"');
-        s += doos(k.x0 + 1.4, k.y0 + 0.5, 0, 3.2, 0.7, 0.9, ["kd-bar-top", "kd-bar-l", "kd-bar-r"]);
-        s += '<polyline class="kd-ledstrip kd-ledstrip--laag" points="' + pts([[k.x0 + 1.42, k.y0 + 1.21, 0.06], [k.x0 + 4.58, k.y0 + 1.21, 0.06]]) + '"/>';
-        s += doos(k.x0 + 2.6, k.y0 + 0.6, 0.9, 0.8, 0.06, 0.5) + '<polygon class="kd-scherm is-aan" points="' + pts([[k.x0 + 2.64, k.y0 + 0.67, 0.95], [k.x0 + 3.36, k.y0 + 0.67, 0.95], [k.x0 + 3.36, k.y0 + 0.67, 1.36], [k.x0 + 2.64, k.y0 + 0.67, 1.36]]) + '"/>';
-        blok(k.x0 + 2.55, k.y0 + 2.6, 0.9, 0.9, 0.12);
-        s += doos(k.x0 + 1.5, k.y0 + 2.55, 0, 0.75, 1.0, 0.42, ["kd-bank-top", "kd-bank-l", "kd-bank-r"]) + doos(k.x0 + 1.5, k.y0 + 2.55, 0.42, 0.22, 1.0, 0.4, ["kd-bank-top", "kd-bank-l", "kd-bank-r"]);
-        s += rond(k.x0 + 3, k.y0 + 3.05, 0, 0.55, 'class="kd-schaduw"') + doos(k.x0 + 2.7, k.y0 + 2.75, 0, 0.6, 0.6, 0.32, ["kd-blad-top", "kd-blad-l", "kd-blad-r"]);
-        s += doos(k.x0 + 2.55, k.y0 + 3.75, 0, 1.0, 0.75, 0.42, ["kd-bank-top", "kd-bank-l", "kd-bank-r"]);
-        blok(k.x1 - 1.1, k.y0 + 2.0, 0.6, 2.0, 0.15); blok(k.x0 + 1.5, k.y0 + 2.55, 0.75, 1.0, 0.12); blok(k.x0 + 2.55, k.y0 + 3.75, 1.0, 0.75, 0.12);
-        s += doos(k.x1 - 1.1, k.y0 + 2.0, 0, 0.6, 2.0, 0.4, ["kd-bank-top", "kd-bank-l", "kd-bank-r"]);
-      }
+      if (k.id === "personeel") s += plant(k.x1 - 0.6, k.y1 - 0.6, true);
     });
     return s;
   }
@@ -333,7 +320,7 @@
   function stralen() {
     var s = '<defs><linearGradient id="kd-straal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECEAFF" stop-opacity="0"/><stop offset=".4" stop-color="#ECEAFF" stop-opacity=".075"/><stop offset="1" stop-color="#ECEAFF" stop-opacity=".13"/></linearGradient>' +
       '<radialGradient id="kd-straalpoel"><stop offset="0" stop-color="#ECEAFF" stop-opacity=".13"/><stop offset="1" stop-color="#ECEAFF" stop-opacity="0"/></radialGradient></defs>';
-    [["leiding", 3, 3.2], ["verkoop", 2.4, 2.6], ["verkoop", 4.6, 3.4], ["kwaliteit", 3, 2.8], ["klantcontact", 3.6, 2.6], ["koffie", 3.0, 2.4], ["koffie", 4.4, 4.4], ["jij", 2.2, 2.8], ["administratie", 2.6, 3.0], ["brein", 3.4, 3.4]].forEach(function (r, n) {
+    [["leiding", 3, 3.2], ["verkoop", 2.4, 2.6], ["verkoop", 4.6, 3.4], ["kwaliteit", 3, 2.8], ["klantcontact", 3.6, 2.6], ["koffie", 3.0, 2.4], ["koffie", 4.4, 4.4], ["jij", 2.2, 2.8], ["administratie", 2.6, 3.0], ["brein", 3.4, 3.4], ["personeel", 3, 2.8]].forEach(function (r, n) {
       var k = K[r[0]], x = k.x0 + r[1], y = k.y0 + r[2], vl = P(x, y, 0), sch = (n % 3 - 1) * 0.35 * T, top = Math.max(0, vl[1] - 9 * T);
       var bt = 0.28 * T, bo = (0.95 + (n % 2) * 0.25) * T;
       s += '<polygon class="kd-straal" points="' + (vl[0] + sch - bt).toFixed(1) + "," + top.toFixed(1) + " " + (vl[0] + sch + bt).toFixed(1) + "," + top.toFixed(1) + " " + (vl[0] + bo).toFixed(1) + "," + vl[1].toFixed(1) + " " + (vl[0] - bo).toFixed(1) + "," + vl[1].toFixed(1) + '"/>';
@@ -783,7 +770,7 @@
   // ── Telefoon: het kantoor uitvergroot, kamer voor kamer (vegen of de pijltjes), met namen erbij ──
   var venster = root.querySelector("[data-kd-venster]");
   var kamerNav = root.querySelector("[data-kd-kamers]");
-  var KAMER_VOLG = ["klantcontact", "verkoop", "administratie", "kwaliteit", "leiding", "koffie", "jij", "brein"];
+  var KAMER_VOLG = ["klantcontact", "verkoop", "administratie", "kwaliteit", "personeel", "leiding", "koffie", "jij", "brein"];
   var ZOOM = 3, kamerNr = 0;
   var mq = window.matchMedia("(max-width: 719.98px)");
   function mobiel() { return mq.matches; }
@@ -799,8 +786,8 @@
     podium.style.transform = "translate(" + Math.round(Math.min(0, Math.max(minX, x))) + "px," + Math.round(Math.min(0, Math.max(minY, y))) + "px)";
     if (kamerNav) {
       var hier = team.filter(function (t) { return (t.id === "willem" ? kamerBij(el.willem.p || [0, 0]) : (el[t.id].bank ? "koffie" : t.kamer)) === k.id; }).length;
-      kamerNav.querySelector("[data-kd-kamernaam]").textContent = (k.naam || "Ontvangst") + (hier ? " · " + hier + (hier === 1 ? " assistent" : " assistenten") : "");
-      kamerNav.querySelector("[data-kd-kamernr]").textContent = (kamerNr + 1) + " van " + KAMER_VOLG.length;
+      kamerNav.querySelector("[data-kd-kamernaam]").textContent = k.naam;
+      kamerNav.querySelector("[data-kd-kamernr]").textContent = (hier ? hier + (hier === 1 ? " assistent · " : " assistenten · ") : "") + (kamerNr + 1) + " van " + KAMER_VOLG.length;
     }
     laterOntwarren();
   }
@@ -824,6 +811,7 @@
     }, { passive: true });
   }
   if (mq.addEventListener) mq.addEventListener("change", zetWeergave);
+  podium.addEventListener("transitionend", function (e) { if (e.target === podium && e.propertyName === "transform") ontwar(); });
   window.addEventListener("resize", function () { if (mobiel()) naarKamer(kamerNr); });
 
   var laatste = [];
@@ -872,8 +860,15 @@
   function ontwar() {
     var pod = podium.getBoundingClientRect();
     if (!pod.width) return;
+    // Op de telefoon zie je maar één kamer (het venster): wat daar niet helemaal in past, tonen we niet. Geen halve woorden
+    // van de buurkamers tegen de rand.
+    var tel = mobiel() && venster;
+    if (tel) { var vr = venster.getBoundingClientRect(); pod = { left: Math.max(pod.left, vr.left), right: Math.min(pod.right, vr.right), top: Math.max(pod.top, vr.top), bottom: Math.min(pod.bottom, vr.bottom), width: pod.width }; }
+    var heel = function (r) { return r.left >= pod.left + 2 && r.right <= pod.right - 2 && r.top >= pod.top + 2 && r.bottom <= pod.bottom - 2; };
+    Object.keys(kamerLabels).forEach(function (id) { var l = kamerLabels[id]; l.classList.remove("is-buiten"); if (tel && !heel(l.getBoundingClientRect())) l.classList.add("is-buiten"); });
+    bordLabel.classList.toggle("is-buiten", !!tel && !heel(bordLabel.getBoundingClientRect()));
     var tpx = (pod.width * T * FIG) / VB.b;
-    var vast = Object.keys(kamerLabels).map(function (id) { return kamerLabels[id].getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    var vast = Object.keys(kamerLabels).filter(function (id) { return !kamerLabels[id].classList.contains("is-buiten"); }).map(function (id) { return kamerLabels[id].getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
     var raakt = function (a, b) { return a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom + 2 && b.top < a.bottom + 2; };
     var overlap = function (a, b) { return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); };
     var gezet = [];
@@ -892,7 +887,9 @@
       }
       if (!beste) return null;
       n.style.transform = "translate(" + beste.o[0].toFixed(1) + "px," + beste.o[1].toFixed(1) + "px)";
-      gezet.push(beste.r);
+      var zicht = !tel || heel(beste.r);
+      n.classList.toggle("is-buiten", !zicht);
+      if (zicht) gezet.push(beste.r);
       return beste.i;
     }
     team.filter(function (t) { var e = el[t.id]; return !e.kaart.hidden && !e.loop && getComputedStyle(e.kaart).display !== "none"; }).forEach(function (t) {
@@ -951,7 +948,8 @@
     ["cees", "bezig", "schrijft een overzicht", "Overzicht maken", "Cees schrijft een overzicht"],
     ["bob", "klaar", "wacht op nieuw werk", "Klaar", "Bob heeft 3 bonnetjes verwerkt"],
     ["mila", "wacht", "post wacht op jouw goedkeuring", "Wacht op jou", "Mila: post over de badkamer wacht op jouw akkoord"],
-    ["ivo", "klaar", "wacht op nieuw werk", "Klaar", "Ivo: tegels besteld, levering donderdag"],
+    ["ivo", "klaar", "wacht op nieuw werk", "Klaar", "Ivo: tegels besteld na jouw akkoord, levering donderdag"],
+    ["wout", "klaar", "wacht op nieuw werk", "Klaar", "Wout: werkbriefje voor dinsdag klaar, alleen de kitspuit mist nog"],
     ["petra", "bezig", "verwerkt een verlofaanvraag", "Verlof regelen", "Petra zet het verlof van Kim in het rooster"],
     ["willem", "ronde", "controleert of alles draait", "Alles draait", "Willem heeft alle kanalen nagelopen: alles werkt", "Alles draait. Willem heeft net alle kanalen gecontroleerd."]
   ];

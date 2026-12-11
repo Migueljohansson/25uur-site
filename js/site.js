@@ -89,6 +89,12 @@ function afspraakPostKoppen(basis) {
         ev.preventDefault();
         var v = l.getAttribute("for") === "doel-personeel" ? "personeel" : "zzp";
         var voor = l.getBoundingClientRect().top;
+        // De kop bovenaan ("Jouw bedrijf krijgt er een kantoor bij") wordt met "Ik heb personeel" soms een regel langer.
+        // Stond die kop volledig in beeld, dan blijft hij dat: nooit onder de vaste menubalk schuiven.
+        var kop = l.closest(".hero") ? $("#hero-title") : null;
+        var balk = $(".site-header");
+        var onderBalk = function () { return balk ? balk.getBoundingClientRect().bottom : 0; };
+        var kopInBeeld = !!kop && kop.getBoundingClientRect().top >= onderBalk() - 1;
         doc.setAttribute("data-doel-gekozen", "1");
         zetDoel(v);
         // Houd de aangeklikte knop op zijn plek, ook terwijl de inhoud erboven nog van hoogte verandert.
@@ -96,6 +102,8 @@ function afspraakPostKoppen(basis) {
           var tot = performance.now() + 900;
           (function vast() {
             var d = l.getBoundingClientRect().top - voor;
+            if (kopInBeeld) d = Math.min(d, kop.getBoundingClientRect().top - onderBalk() - 8);
+            if (d < 0 && kopInBeeld && window.scrollY <= 0) d = 0;
             if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" });
             if (performance.now() < tot) requestAnimationFrame(vast);
           })();
@@ -937,7 +945,7 @@ function afspraakPostKoppen(basis) {
  "</div>" +
       '<p class="planner__sub">' + "30 minuten, gratis. Alle tijden in Nederlandse tijd." + "</p>" +
       '<div class="planner__stap" data-pl-stap="dag"><p class="planner__h" id="pl-dag-h"><span>1</span>Kies een dag</p>' +
-      '<div class="planner__dagen" role="group" aria-labelledby="pl-dag-h" data-pl-dagen><p class="planner__laden">Agenda laden…</p></div></div>' +
+      '<div class="planner__dagen" role="group" aria-labelledby="pl-dag-h" data-pl-dagen><p class="planner__laden">Agenda laden…</p></div><p class="planner__veeg" aria-hidden="true">Veeg voor meer dagen →</p></div>' +
       '<div class="planner__stap" data-pl-stap="tijd" hidden><p class="planner__h" id="pl-tijd-h"><span>2</span>Kies een tijd <small data-pl-dagnaam></small></p>' +
       '<div class="planner__tijden" role="group" aria-labelledby="pl-tijd-h" data-pl-tijden></div></div>' +
       '<form class="planner__form" data-pl-form novalidate hidden aria-labelledby="pl-form-h">' +
@@ -1217,7 +1225,7 @@ function afspraakPostKoppen(basis) {
       planning: "Een datum beloof ik niet zelf: die stemt Mark af met zijn planning. Ik zet je vraag voor hem klaar, dan krijg je een voorstel. Om wat voor klus gaat het?",
       extra: [
         { k: /stuc|plafond|structuur|sauswerk|spachtel/, a: "Ja, stucwerk doen we ook. Is het plafond nu glad, of zit er structuur op? En hoeveel m² is het ongeveer? Stuur gerust een foto, dan zet ik de offerte voor je klaar.", vervolg: true },
-        { k: /buiten|gevel|kozijn|houtwerk|voordeur/, a: "Buitenschilderwerk doen we graag. Gaat het om kozijnen, deuren of de hele gevel? En weet je ongeveer wanneer het voor het laatst is geschilderd? Met een paar foto's zet ik de offerte voor je klaar.", vervolg: true }
+        { k: /buiten|gevel|kozijn|houtwerk|voordeur/, a: "Buitenschilderwerk doen we graag. Gaat het om kozijnen, deuren of de hele gevel? En weet je ongeveer wanneer het voor het laatst is geschilderd? Met een paar foto’s zet ik de offerte voor je klaar.", vervolg: true }
       ],
       standaard: "Goede vraag. Ik wil je geen verkeerd antwoord geven, dus ik vraag het even na bij Mark. Kun je kort vertellen om welke klus het gaat?",
       vervolg: ["Olivia Offerte zet de offerte klaar met de prijzen van De Kwast.", "Mark keurt hem goed met één tik, of past hem eerst aan.", "De klant krijgt de offerte per mail. Geen reactie? Op dag 3, 7 en 14 een herinnering."],
@@ -1315,7 +1323,7 @@ function afspraakPostKoppen(basis) {
     dakdekker: {
       naamMv: "dakdekkers", naam: "dakdekker", bedrijf: "Dakwerken Hoog", eig: "Rik", wat: "platte daken, dakgoten en reparaties", fit: "Plus",
       vragen: ["Het lekt bij ons door het plafond!", "Wat kost een nieuw plat dak van 18 m²?", "Kunnen jullie mijn dakgoten schoonmaken?"],
-      prijs: "Dat hangt af van wat er nu op ligt, hoe oud het dak is en hoe goed we erbij kunnen. Daarom gok ik niet. Is het een plat dak of een pannendak, en hoeveel m² ongeveer? Stuur gerust een paar foto's, dan zet ik de offerte voor je klaar. Gaat het om een lekkage, pannen of asbest? Dan komt Rik eerst kijken.",
+      prijs: "Dat hangt af van wat er nu op ligt, hoe oud het dak is en hoe goed we erbij kunnen. Daarom gok ik niet. Is het een plat dak of een pannendak, en hoeveel m² ongeveer? Stuur gerust een paar foto’s, dan zet ik de offerte voor je klaar. Gaat het om een lekkage, pannen of asbest? Dan komt Rik eerst kijken.",
       planning: "Een datum beloof ik niet zelf: Rik kijkt in de planning en je krijgt een voorstel. Om wat voor klus gaat het?",
       extra: [
         { k: /lek|druppel|nat plafond|storm|waait/, eerst: true, a: "Vervelend! Ik zet dit meteen met spoed door naar Rik. Zet intussen een emmer neer en haal spullen onder de plek weg. Ga zelf niet het dak op. Wat is je adres, en is het een plat dak of een pannendak?" },
@@ -1323,7 +1331,7 @@ function afspraakPostKoppen(basis) {
         { k: /goot|goten/, a: "Ja, dakgoten schoonmaken en repareren doen we ook. Om hoeveel meter goot gaat het ongeveer, en op welke verdieping? Een foto helpt.", vervolg: true }
       ],
       standaard: "Goede vraag. Die zet ik even door naar Rik. Gaat het om een plat dak, pannen, dakgoten of een lekkage?",
-      vervolg: ["Plat dak met maten en foto's? Dan zet Olivia Offerte de offerte klaar.", "Lekkage, pannen of asbest? Dan plant Pieter Planning eerst een inspectie.", "Rik keurt de offerte goed met één tik."],
+      vervolg: ["Plat dak met maten en foto’s? Dan zet Olivia Offerte de offerte klaar.", "Lekkage, pannen of asbest? Dan plant Pieter Planning eerst een inspectie.", "Rik keurt de offerte goed met één tik."],
       daarna: ["Lekkage? Je assistent zet het meteen met spoed door naar jou, zonder een bedrag te noemen.", "Pieter Planning plant inspecties en opnames. Spoed alleen als jij akkoord geeft."]
     }
   };

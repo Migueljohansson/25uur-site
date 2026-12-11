@@ -2858,3 +2858,66 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
   .team-rij .tk__naam{grid-column:2;grid-row:2;margin-top:0;align-self:start}
   .team-rij .tk__stapel{grid-column:1/-1;grid-row:3;align-self:start;margin-top:8px}
 }
+
+/* ── Afwerking 11 dec 2026 (onafhankelijke controle) ── */
+/* Tijdlijn: vaste breedte voor de tijd, zodat "Klus klaar" de titel niet opzij duwt */
+.how__tijd{flex:0 0 92px;width:92px;min-width:92px}
+@media (max-width:600px){.how__tijd{flex-basis:88px;width:88px;min-width:88px}}
+/* Kantoor op tablet: de kaart over de volle breedte, in lijn met wat eronder staat */
+@media (min-width:720px) and (max-width:1079.98px){#kantoor .kd-kaart{max-width:none}}
+/* Kantoor op de telefoon: geen halve woorden van buurkamers tegen de rand; kamernaam altijd op één regel */
+#kantoor .kd-label.is-buiten,#kantoor .kd-naam.is-buiten,#kantoor .kd-ballon.is-buiten{visibility:hidden}
+@media (max-width:719.98px){
+  .kd-kamers__naam{flex:1 1 auto;min-width:0;min-height:44px;justify-content:center}
+  .kd-kamers__naam b,.kd-kamers__naam small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Vergelijkingstabel: vinkje en streepje netjes naast "Ja" en "Nee", op de regel */
+.compare__table td.y,.compare__table td.n{white-space:nowrap}
+.compare__table td.y::before{vertical-align:-4px;margin-right:6px}
+.compare__table td.n::before{vertical-align:middle;margin-right:8px;position:relative;top:-1px}
+/* Standen: het label "Ons advies" duwt de titel van Stand 2 niet meer omlaag */
+@media (min-width:901px){
+  .modes__list .mode{position:relative}
+  .modes__list .mode__tip{position:absolute;top:0;left:50%;margin:0;transform:translate(-50%,-50%);white-space:nowrap}
+}
+/* Pakketten: kopje boven de gezichten altijd even hoog; lange taak ("werkvoorbereiding") botst niet met de buurman */
+@media (min-width:1181px){.plan__extra-kop{min-height:2.7em}}
+.plan__extra ul{column-gap:12px}
+.plan__extra li span{min-width:0;overflow-wrap:anywhere}
+/* Planner op de telefoon: zichtbaar dat je kunt vegen; doorgestreepte dagen beter leesbaar */
+.planner__veeg{display:none}
+@media (max-width:600px){
+  .planner__dagen{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .booking p.planner__veeg{display:block;margin:4px 0 0;font-size:13.5px;color:var(--muted);text-align:right}
+}
+.pl-dag[disabled]{opacity:1;color:var(--dim);background:transparent;border-style:dashed;text-decoration:none}
+.pl-dag[disabled] small{color:var(--dim)}
+.pl-dag[disabled] b{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(237,237,242,.5)}
+/* Hoe het werkt, je team: vergrendeld is duidelijk, maar nog goed leesbaar (ook op de telefoon) */
+.js .crew .mate.is-off{opacity:.82;filter:saturate(.35)}
+.js .crew .mate.is-off .mate__lock{color:var(--text-2)}
+/* Hoe het werkt, je team: "Je eigen assistent" sluit de rij netjes af, geen losse kaart */
+@media (min-width:600px){
+  .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crew .mate--new{grid-column:1/-1;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;row-gap:2px;align-content:start;padding-right:80px}
+  .crew .mate--new .mate__top{display:contents}
+  .crew .mate--new .ava{grid-column:1;grid-row:1/span 4}
+  .crew .mate--new .mate__from{position:absolute;top:24px;right:24px}
+  .crew .mate--new>:not(.mate__top){grid-column:2}
+  .crew .mate--new p:not(.mate__role){margin-top:4px}
+}
+@media (min-width:860px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}.crew .mate--new{grid-column:span 2}}
+@media (min-width:1180px){.crew{grid-template-columns:repeat(4,minmax(0,1fr))}.crew .mate--new{grid-column:1/-1}}
+/* Vakpagina's: de gezichten van het team in rijen van 4 (4, 8, 12 of 16), nooit één los gezicht */
+.vk-team__rij{display:grid;grid-template-columns:repeat(4,56px);gap:10px 12px}
+@media (min-width:900px){.vk-team__rij{grid-template-columns:repeat(8,56px)}}
+.vk-team__rij li{text-align:center}
+/* Hoe het werkt, kantoor: dezelfde kamers en gezichten als het kantoor op de homepage (js/kantoor.js) */
+.dk--foto{padding:0;background:#11121C}
+.dk--foto img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.office .room--breed{grid-column:1/-1}
+@media (max-width:480px){.office .room--breed{grid-column:auto}}
+/* Kantoor, "Wie doet wat": 16 gezichten in rijen van 4, geen los gezicht onderaan */
+#kantoor .kd-lijst--wie{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:901px) and (max-width:1180px){.modes__list .mode__tip{font-size:12px;letter-spacing:0;padding:3px 7px}}
+@media (min-width:900px){.vk-team__rij:has(>li:nth-child(12):last-child){grid-template-columns:repeat(6,56px)}}

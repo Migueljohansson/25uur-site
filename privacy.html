@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
-<link rel="stylesheet" href="css/site.css?v=4d38c720">
+<link rel="stylesheet" href="css/site.css?v=8b541072">
 </head>
 <body class="subpage subpage--jur">
 <!-- TODO eigenaar: bevestig dat KvK-nummer 83045961 bij Trimeva E-Commerce B.V. hoort en dat "25uur" als handelsnaam van deze B.V. is
@@ -78,9 +78,9 @@
       <h2 id="website"><span class="jur-nr">Artikel 3</span> Als je de website bezoekt</h2>
       <h3>Geen cookies, geen trackers</h3>
       <p class="lid"><span class="lid__nr">3.1</span> Deze website zet geen cookies en laadt geen advertentie- of trackingscripts van anderen. De lettertypes staan op onze eigen server. Er gaat bij een bezoek dus niets naar Google, Meta of andere partijen.</p>
-      <p class="lid"><span class="lid__nr">3.2</span> Op de homepage en de vakpagina's onthoudt je browser alleen of je "Ik werk alleen" of "Ik heb personeel" koos, zodat de juiste teksten blijven staan. Dat staat in het tijdelijke geheugen van je browser (sessionStorage), gaat niet naar ons en verdwijnt als je het tabblad sluit. Hiervoor is geen toestemming nodig, omdat het alleen dient om de website te laten werken zoals jij vraagt.</p>
+      <p class="lid"><span class="lid__nr">3.2</span> Op de homepage en de vakpagina’s onthoudt je browser alleen of je "Ik werk alleen" of "Ik heb personeel" koos, zodat de juiste teksten blijven staan. Dat staat in het tijdelijke geheugen van je browser (sessionStorage), gaat niet naar ons en verdwijnt als je het tabblad sluit. Hiervoor is geen toestemming nodig, omdat het alleen dient om de website te laten werken zoals jij vraagt.</p>
       <h3>Technische gegevens bij de webserver</h3>
-      <p class="lid"><span class="lid__nr">3.3</span> Zoals bij elke website ziet de server die de pagina's levert technische gegevens, zoals je IP-adres, het tijdstip en de pagina die je opvraagt. Die gebruiken we alleen om de website veilig en bereikbaar te houden (gerechtvaardigd belang, artikel 6 lid 1 sub f AVG). We bewaren ze hoogstens 14 dagen, tenzij we ze nodig hebben om een aanval of misbruik te onderzoeken.</p>
+      <p class="lid"><span class="lid__nr">3.3</span> Zoals bij elke website ziet de server die de pagina’s levert technische gegevens, zoals je IP-adres, het tijdstip en de pagina die je opvraagt. Die gebruiken we alleen om de website veilig en bereikbaar te houden (gerechtvaardigd belang, artikel 6 lid 1 sub f AVG). We bewaren ze hoogstens 14 dagen, tenzij we ze nodig hebben om een aanval of misbruik te onderzoeken.</p>
       <!-- TODO eigenaar: bij welke partij staat de website (hosting)? Naam, land en bewaartermijn van de serverlogs invullen en controleren dat 14 dagen klopt. -->
       <h3 id="teller">Bezoekersteller zonder cookies</h3>
       <!-- TODO eigenaar: deze tekst geldt zodra TELLER_URL in js/site.js is ingevuld. Vul dan de naam van de dienst en de bewaartermijn in. Staat de teller uit, dan mag dit blok blijven (het zegt "als"). -->
@@ -144,7 +144,7 @@
       <h2 id="klantgegevens"><span class="jur-nr">Artikel 6</span> Als je klant bent: de gegevens van jouw klanten</h2>
       <p class="lid"><span class="lid__nr">6.1</span> Gebruik je 25uur, dan verwerken wij de gegevens van jouw klanten (berichten, contacten, offertes, facturen, afspraken) <b>in jouw opdracht</b>. Daarvoor ben jij verantwoordelijk en zijn wij verwerker. Wat wij met die gegevens mogen en moeten, staat in de <a href="verwerkersovereenkomst.html">verwerkersovereenkomst</a>.</p>
       <p class="lid"><span class="lid__nr">6.2</span> Je gegevens en die van jouw klanten slaan we op in de EU.</p>
-      <p class="lid"><span class="lid__nr">6.3</span> Om een antwoord te schrijven, stuurt je assistent de tekst van een bericht, met de naam van je klant en wat nodig is uit je bedrijfsprofiel, naar de AI van <b>Anthropic (Claude)</b>. Anthropic zit in de VS. Hetzelfde geldt voor foto's die klanten sturen (zonder locatiegegevens) en, vanaf Pro, voor bonnen en voorstellen voor posts.</p>
+      <p class="lid"><span class="lid__nr">6.3</span> Om een antwoord te schrijven, stuurt je assistent de tekst van een bericht, met de naam van je klant en wat nodig is uit je bedrijfsprofiel, naar de AI van <b>Anthropic (Claude)</b>. Anthropic zit in de VS. Hetzelfde geldt voor foto’s die klanten sturen (zonder locatiegegevens) en, vanaf Pro, voor bonnen en voorstellen voor posts.</p>
       <p class="lid"><span class="lid__nr">6.4</span> Staat ChatGPT voor jouw bedrijf aan, dan kan dezelfde tekst naar <b>OpenAI</b> gaan, ook in de VS: bij een storing van Claude, of als ChatGPT voor jouw bedrijf de eerste keuze is. Spreek je een bericht in voor je assistent, dan zet OpenAI dat om in tekst; de opname bewaren wij niet.</p>
       <!-- TODO eigenaar (belangrijk): in de huidige code is ChatGPT met de centrale OPENAI_API_KEY voor elk bedrijf de reserve bij een storing van Claude
      (docs/AI-MODELLEN.md §2), en loopt spraak → tekst via OpenAI. De opdracht zegt "OpenAI alleen bij klanten die dat aanzetten". Kies:
@@ -172,16 +172,16 @@
       <h2 id="buiten-eu"><span class="jur-nr">Artikel 8</span> Gegevens buiten de EU</h2>
       <p class="lid"><span class="lid__nr">8.1</span> We slaan gegevens op in de EU. Sommige diensten zitten buiten de Europese Economische Ruimte (EER), vooral in de Verenigde Staten. Gegevens gaan daar alleen heen als er een waarborg is die de AVG erkent:</p>
       <ol class="sub" type="a">
-        <li><b>Anthropic</b> (VS) en <b>OpenAI</b> (VS): op basis van de standaardcontractbepalingen (SCC's) van de Europese Commissie, in hun verwerkersovereenkomsten;</li>
-        <li><b>pushdiensten</b> van Apple en Google (VS): de inhoud van de melding is versleuteld en voor hen onleesbaar; voor de rest op basis van het EU-VS Data Privacy Framework of SCC's;</li>
+        <li><b>Anthropic</b> (VS) en <b>OpenAI</b> (VS): op basis van de standaardcontractbepalingen (SCC’s) van de Europese Commissie, in hun verwerkersovereenkomsten;</li>
+        <li><b>pushdiensten</b> van Apple en Google (VS): de inhoud van de melding is versleuteld en voor hen onleesbaar; voor de rest op basis van het EU-VS Data Privacy Framework of SCC’s;</li>
         <li><b>Google</b> (Google Workspace, ook Agenda en Meet): op basis van het EU-VS Data Privacy Framework en de gegevensverwerkingsvoorwaarden van Google Workspace;</li>
-        <li><b>de ondersteuner</b> (buiten de EU): op basis van SCC's, en hij ziet alleen gemaskeerde gegevens;</li>
+        <li><b>de ondersteuner</b> (buiten de EU): op basis van SCC’s, en hij ziet alleen gemaskeerde gegevens;</li>
         <li>diensten die nog gekozen worden (zoals de sms-dienst voor inlogcodes): alleen met een van deze waarborgen.</li>
       </ol>
       <!-- TODO jurist: (1) Anthropic en OpenAI stonden in november 2026 niet op de DPF-lijst; hun DPA's gebruiken SCC's (bron: https://sonomos.ai/blog/anthropic-openai-google-dpf-sccs-2026/ en https://www.anthropic.com/legal/data-processing-addendum).
      Controleer dit op dataprivacyframework.gov vóór publicatie, en of een transfer impact assessment (TIA) nodig is. (2) Supabase en Vercel zijn Amerikaanse
      bedrijven, ook al staan de gegevens in de EU: controleer hun waarborg (DPF of SCC). (3) Pushdiensten: horen die hier, of alleen als technische doorgifte? -->
-      <p class="lid"><span class="lid__nr">8.2</span> Wil je een kopie van zo'n waarborg? Mail ons, dan sturen we je die.</p>
+      <p class="lid"><span class="lid__nr">8.2</span> Wil je een kopie van zo’n waarborg? Mail ons, dan sturen we je die.</p>
       <h2 id="beveiliging"><span class="jur-nr">Artikel 9</span> Beveiliging</h2>
       <p class="lid"><span class="lid__nr">9.1</span> We beveiligen gegevens zoals dat hoort bij gevoelige bedrijfsgegevens. Onder meer: versleutelde verbindingen (https), elk bedrijf strikt gescheiden in de database, wachtwoorden en sleutels van klanten versleuteld (AES-256-GCM), tweestapsverificatie, een logboek van wie wat deed, elke nacht een back-up, en zo weinig mogelijk mensen met toegang. Een volledige lijst staat in <a href="verwerkersovereenkomst.html#bijlage-2">bijlage 2 van de verwerkersovereenkomst</a>.</p>
       <p class="lid"><span class="lid__nr">9.2</span> Gaat er toch iets mis met persoonsgegevens (een datalek), dan handelen we volgens de wet: we melden het waar nodig bij de Autoriteit Persoonsgegevens en, als het risico hoog is, aan jou.</p>
