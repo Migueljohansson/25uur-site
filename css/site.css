@@ -2809,3 +2809,11 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
 @media (min-width:1280px){:root{--max:min(1400px,92vw)}}
 @media (min-width:1700px){:root{--max:1520px}}
 @media (min-width:2200px){:root{--max:1680px}}
+
+/* Footer: contact en KvK onder de slogan, niet tussen de links */
+.footer__gegevens{display:flex;flex-direction:column;gap:2px;margin-top:18px;font-size:14px}
+.footer__gegevens .footer__contact{min-height:0;padding-top:0}
+.footer__gegevens .footer__contact a{color:var(--text,#fff);font-weight:500}
+.footer__gegevens .footer__kvk{min-height:0;color:var(--dim)}
+@media (max-width:980px){.footer__gegevens .footer__contact a,.footer__gegevens .footer__kvk{min-height:44px;display:inline-flex;align-items:center}}
+@media (min-width:981px){.footer__sources>summary.footer__h{min-height:0;padding-top:0;padding-bottom:0;margin-top:0;display:block}}
