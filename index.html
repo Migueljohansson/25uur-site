@@ -33,9 +33,9 @@
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
-<link rel="stylesheet" href="css/site.css?v=ea795f3c">
-<script src="js/site.js?v=0d1ab5c4" defer></script>
-<script src="js/kantoor.js?v=4335145f" defer></script>
+<link rel="stylesheet" href="css/site.css?v=4d38c720">
+<script src="js/site.js?v=f0e403a3" defer></script>
+<script src="js/kantoor.js?v=edc9f708" defer></script>
 
 <script type="application/ld+json">
 {
@@ -593,9 +593,9 @@
       <div class="tier-switch tier-switch--team" role="group" aria-label="Laat zien wie er in een pakket zit" data-team-filter>
         <button type="button" data-tier="0" aria-pressed="true">Alle <small>14</small></button>
         <button type="button" data-tier="1" aria-pressed="false">Solo <small>4</small></button>
-        <button type="button" data-tier="2" aria-pressed="false">Plus <small>6</small></button>
-        <button type="button" data-tier="3" aria-pressed="false">Pro <small>10</small></button>
-        <button type="button" data-tier="4" aria-pressed="false">HQ <small>14</small></button>
+        <button type="button" data-tier="2" aria-pressed="false">Plus <small>8</small></button>
+        <button type="button" data-tier="3" aria-pressed="false">Pro <small>12</small></button>
+        <button type="button" data-tier="4" aria-pressed="false">HQ <small>16</small></button>
       </div>
       <p class="team-status" aria-live="polite" data-team-status>Het hele team. Kies een pakket en zie wie er voor je werkt.</p>
     </div>
@@ -662,6 +662,36 @@
             </span>
           </button>
         </li>
+        <li class="tk" data-reveal data-tier="2" style="--d:0.26s;--z:1.0s">
+          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-mila">
+            <span class="tk__top"><span class="tk__ava"><img src="img/team/mila-marketing-128.webp" srcset="img/team/mila-marketing-128.webp 128w, img/team/mila-marketing-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--plus">Vanaf Plus</span></span>
+            <span class="tk__naam">Mila Marketing</span>
+            <span class="tk__stapel">
+              <span class="tk__wat">Maakt posts van je klussen, houdt je Google-profiel bij en zet antwoorden op reviews klaar.</span>
+              <span class="tk__zegt" id="tk-zegt-mila"><span class="tk__zegt-kop">Zo klinkt zij</span>“Mooie badkamer gisteren. Zal ik er een post van maken met de foto’s?”</span>
+            </span>
+          </button>
+        </li>
+        <li class="tk" data-reveal data-tier="2" style="--d:0.36s;--z:2.8s">
+          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-ivo">
+            <span class="tk__top"><span class="tk__ava"><img src="img/team/ivo-inkoop-128.webp" srcset="img/team/ivo-inkoop-128.webp 128w, img/team/ivo-inkoop-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--plus">Vanaf Plus</span></span>
+            <span class="tk__naam">Ivo Inkoop</span>
+            <span class="tk__stapel">
+              <span class="tk__wat">Zet het materiaal voor elke klus klaar, vergelijkt je leveranciers en houdt de leveringen bij.</span>
+              <span class="tk__zegt" id="tk-zegt-ivo"><span class="tk__zegt-kop">Zo klinkt hij</span>“Voor de badkamer van Lisa: tegels bij De Groot zijn €84 goedkoper. Zal ik de bestelling klaarzetten?”</span>
+            </span>
+          </button>
+        </li>
+        <li class="tk" data-reveal data-tier="3" style="--d:0.36s;--z:2.8s">
+          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-petra">
+            <span class="tk__top"><span class="tk__ava"><img src="img/team/petra-personeel-128.webp" srcset="img/team/petra-personeel-128.webp 128w, img/team/petra-personeel-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--pro">Vanaf Pro</span></span>
+            <span class="tk__naam">Petra Personeel</span>
+            <span class="tk__stapel">
+              <span class="tk__wat">Maakt de roosters, regelt verlofaanvragen en houdt de gewerkte uren bij.</span>
+              <span class="tk__zegt" id="tk-zegt-petra"><span class="tk__zegt-kop">Zo klinkt zij</span>“Kim vraagt vrijdag vrij. Ruben kan haar klus overnemen. Akkoord?”</span>
+            </span>
+          </button>
+        </li>
         <li class="tk" data-reveal data-tier="3" style="--d:0.24s;--z:0.7s">
           <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-cees">
             <span class="tk__top"><span class="tk__ava"><img src="img/team/cees-cijfers-128.webp" srcset="img/team/cees-cijfers-128.webp 128w, img/team/cees-cijfers-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--pro">Vanaf Pro</span></span>
@@ -682,16 +712,6 @@
             </span>
           </button>
         </li>
-        <li class="tk" data-reveal data-tier="3" style="--d:0.26s;--z:1.0s">
-          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-mila">
-            <span class="tk__top"><span class="tk__ava"><img src="img/team/mila-marketing-128.webp" srcset="img/team/mila-marketing-128.webp 128w, img/team/mila-marketing-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--pro">Vanaf Pro</span></span>
-            <span class="tk__naam">Mila Marketing</span>
-            <span class="tk__stapel">
-              <span class="tk__wat">Maakt posts van je klussen, houdt je Google-profiel bij en zet antwoorden op reviews klaar.</span>
-              <span class="tk__zegt" id="tk-zegt-mila"><span class="tk__zegt-kop">Zo klinkt zij</span>“Mooie badkamer gisteren. Zal ik er een post van maken met de foto’s?”</span>
-            </span>
-          </button>
-        </li>
         <li class="tk" data-reveal data-tier="3" style="--d:0.32s;--z:2.1s">
           <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-tessa">
             <span class="tk__top"><span class="tk__ava"><img src="img/team/tessa-testklant-128.webp" srcset="img/team/tessa-testklant-128.webp 128w, img/team/tessa-testklant-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--pro">Vanaf Pro</span></span>
@@ -703,22 +723,22 @@
           </button>
         </li>
         <li class="tk" data-reveal data-tier="4" style="--d:0.36s;--z:2.8s">
-          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-petra">
-            <span class="tk__top"><span class="tk__ava"><img src="img/team/petra-personeel-128.webp" srcset="img/team/petra-personeel-128.webp 128w, img/team/petra-personeel-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--hq">Alleen HQ</span></span>
-            <span class="tk__naam">Petra Personeel</span>
+          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-vera">
+            <span class="tk__top"><span class="tk__ava"><img src="img/team/vera-verkoop-128.webp" srcset="img/team/vera-verkoop-128.webp 128w, img/team/vera-verkoop-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--hq">Alleen HQ</span></span>
+            <span class="tk__naam">Vera Verkoop</span>
             <span class="tk__stapel">
-              <span class="tk__wat">Maakt de roosters, regelt verlofaanvragen en houdt de gewerkte uren bij.</span>
-              <span class="tk__zegt" id="tk-zegt-petra"><span class="tk__zegt-kop">Zo klinkt zij</span>“Kim vraagt vrijdag vrij. Ruben kan haar klus overnemen. Akkoord?”</span>
+              <span class="tk__wat">Zoekt nieuwe klanten, stuurt het eerste bericht en plant het kennismakingsgesprek.</span>
+              <span class="tk__zegt" id="tk-zegt-vera"><span class="tk__zegt-kop">Zo klinkt zij</span>“Drie aannemers in de buurt zoeken een vaste schilder. Zal ik ze een berichtje sturen?”</span>
             </span>
           </button>
         </li>
         <li class="tk" data-reveal data-tier="4" style="--d:0.36s;--z:2.8s">
-          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-ivo">
-            <span class="tk__top"><span class="tk__ava"><img src="img/team/ivo-inkoop-128.webp" srcset="img/team/ivo-inkoop-128.webp 128w, img/team/ivo-inkoop-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--hq">Alleen HQ</span></span>
-            <span class="tk__naam">Ivo Inkoop</span>
+          <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-wout">
+            <span class="tk__top"><span class="tk__ava"><img src="img/team/wout-werkvoorbereiding-128.webp" srcset="img/team/wout-werkvoorbereiding-128.webp 128w, img/team/wout-werkvoorbereiding-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--hq">Alleen HQ</span></span>
+            <span class="tk__naam">Wout Werkvoorbereiding</span>
             <span class="tk__stapel">
-              <span class="tk__wat">Zet het materiaal voor elke klus klaar, vergelijkt je leveranciers en houdt de leveringen bij.</span>
-              <span class="tk__zegt" id="tk-zegt-ivo"><span class="tk__zegt-kop">Zo klinkt hij</span>“Voor de badkamer van Lisa: tegels bij De Groot zijn €84 goedkoper. Zal ik de bestelling klaarzetten?”</span>
+              <span class="tk__wat">Bereidt elke klus voor: materiaal, planning en de overdracht naar je ploegen.</span>
+              <span class="tk__zegt" id="tk-zegt-wout"><span class="tk__zegt-kop">Zo klinkt hij</span>“De badkamer van Lisa staat klaar: materiaal besteld, Ruben en Kim ingepland voor dinsdag.”</span>
             </span>
           </button>
         </li>
@@ -732,7 +752,6 @@
             </span>
           </button>
         </li>
-        
         <li class="tk" data-reveal data-tier="4" style="--d:0.36s;--z:2.8s">
           <button type="button" class="tk__knop" aria-expanded="false" aria-controls="tk-zegt-bram">
             <span class="tk__top"><span class="tk__ava"><img src="img/team/bram-bedrijfsleider-128.webp" srcset="img/team/bram-bedrijfsleider-128.webp 128w, img/team/bram-bedrijfsleider-256.webp 256w" sizes="64px" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="tk__pak tk__pak--hq">Alleen HQ</span></span>
@@ -750,14 +769,14 @@
 </section>
 
 <!-- ============ KANTOOR (demo) ============
-     Dit is het HQ-kantoor met alle 14. Tik of klik op een poppetje (of in "Wie doet wat") voor een kaartje.
+     Dit is het HQ-kantoor met alle 16. Tik of klik op een poppetje (of in "Wie doet wat") voor een kaartje.
      Op de telefoon: uitvergroot, kamer voor kamer (js/kantoor.js). -->
 <section class="section kantoor-sec" id="kantoor" aria-labelledby="kantoor-title">
   <div class="wrap">
     <div class="kantoor-kop" data-reveal>
       <p class="kicker"><span>04</span>Zie ze aan het werk</p>
       <h2 class="kantoor-kop__h" id="kantoor-title">Een kantoor dat leeft.</h2>
-      <p class="kantoor-kop__p">Dit is het kantoor van HQ, met alle 14 assistenten. In Plus zie je 6 assistenten aan het werk, in Pro 10. Tik op iemand en zie wat hij doet.</p>
+      <p class="kantoor-kop__p">Dit is het kantoor van HQ, met alle 16 assistenten. In Plus zie je 8 assistenten aan het werk, in Pro 12. Tik op iemand en zie wat hij doet.</p>
     </div>
   </div>
   <div class="wrap kantoor-demo" data-kantoor>
@@ -775,7 +794,7 @@
       </div>
     </div>
     <div class="kd-zij">
-      <p class="kd-telling" data-kd-telling>14 assistenten: 9 aan het werk · 2 wachten op jou · 2 klaar · 1 op pauze</p>
+      <p class="kd-telling" data-kd-telling>16 assistenten: 11 aan het werk · 2 wachten op jou · 2 klaar · 1 op pauze</p>
       <p class="kd-bram" data-kd-bram><span class="kd-orb" aria-hidden="true"><img src="img/team/bram-bedrijfsleider-128.webp" alt="" width="128" height="128" loading="lazy"></span><span><b>Bram</b> <span data-kd-bram-tekst>Goedemorgen. Alles draait, 2 dingen wachten op jou.</span></span></p>
       <h3 class="kd-kop kd-kop--log">Nu gebeurt er</h3>
       <ol class="kd-log kd-feed" data-kd-log aria-live="off">
@@ -799,11 +818,13 @@
         <li><b>Mila Marketing</b> · aan het werk: maakt een post</li>
         <li><b>Ivo Inkoop</b> · aan het werk: zet een bestelling klaar</li>
         <li><b>Petra Personeel</b> · klaar, rooster van volgende week staat</li>
+        <li><b>Vera Verkoop</b> · aan het werk: stuurt een aannemer een eerste bericht</li>
+        <li><b>Wout Werkvoorbereiding</b> · aan het werk: zet de klus van dinsdag klaar</li>
       </ul>
       <ul class="kd-pakket">
-        <li><b>Plus</b><span>6 assistenten aan het werk</span></li>
-        <li><b>Pro</b><span>10 assistenten, ook Cees, Bob, Mila en Tessa</span></li>
-        <li><b>HQ</b><span>Alle 14 assistenten, met afdelingen en Bram</span></li>
+        <li><b>Plus</b><span>8 assistenten aan het werk</span></li>
+        <li><b>Pro</b><span>12 assistenten, ook Petra, Cees, Bob en Tessa</span></li>
+        <li><b>HQ</b><span>Alle 16 assistenten, met afdelingen en Bram</span></li>
       </ul>
     </div>
   </div>
@@ -864,7 +885,7 @@
         </header>
         <div class="plan__price"><span class="plan__pre">&nbsp;</span><b>€997</b><span class="plan__once">eenmalig, excl. btw</span></div>
         <p class="plan__care">+ <b>€49</b> per maand <span>· excl. btw</span></p>
-        <div class="plan__extra"><p class="plan__extra-kop">+2 bovenop Solo</p><ul><li><img src="img/team/pieter-planning-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Pieter</b>planning</span></li><li><img src="img/team/rosa-review-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Rosa</b>reviews</span></li></ul></div>
+        <div class="plan__extra"><p class="plan__extra-kop">8 assistenten: +4 bovenop Solo</p><ul><li><img src="img/team/pieter-planning-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Pieter</b>planning</span></li><li><img src="img/team/rosa-review-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Rosa</b>reviews</span></li><li><img src="img/team/mila-marketing-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Mila</b>marketing</span></li><li><img src="img/team/ivo-inkoop-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Ivo</b>inkoop</span></li></ul></div>
         <ul class="ticks">
           <li><b>Alles van Solo</b></li>
           <li>Ook Messenger, en aanvragen via je website</li>
@@ -877,12 +898,12 @@
       <article class="plan spot" data-voor="personeel" data-reveal style="--d:.12s" aria-labelledby="plan-pro">
         <header class="plan__head">
           <h3 id="plan-pro">Pro</h3>
-          <p class="plan__promise">Ook je boekhouding, marketing en cijfers geregeld.</p>
+          <p class="plan__promise">Ook je personeel, boekhouding en cijfers geregeld.</p>
           <p class="plan__for">Voor drukke bedrijven met personeel: je mensen loggen zelf in en je ziet wat werkt.</p>
         </header>
         <div class="plan__price"><span class="plan__pre">&nbsp;</span><b>€1.997</b><span class="plan__once">eenmalig, excl. btw · in 3 termijnen</span></div>
         <p class="plan__care">+ <b>€99</b> per maand <span>· excl. btw</span></p>
-        <div class="plan__extra"><p class="plan__extra-kop">+4 bovenop Plus</p><ul><li><img src="img/team/cees-cijfers-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Cees</b>cijfers</span></li><li><img src="img/team/bob-boekhouder-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Bob</b>boekhouding</span></li><li><img src="img/team/mila-marketing-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Mila</b>marketing</span></li><li><img src="img/team/tessa-testklant-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Tessa</b>testklant</span></li></ul></div>
+        <div class="plan__extra"><p class="plan__extra-kop">12 assistenten: +4 bovenop Plus</p><ul><li><img src="img/team/petra-personeel-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Petra</b>personeel</span></li><li><img src="img/team/cees-cijfers-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Cees</b>cijfers</span></li><li><img src="img/team/bob-boekhouder-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Bob</b>boekhouding</span></li><li><img src="img/team/tessa-testklant-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Tessa</b>testklant</span></li></ul></div>
         <ul class="ticks">
           <li><b>Alles van Plus</b></li>
           <li>Overzicht met cijfers: per kanaal, dienst en medewerker</li>
@@ -900,7 +921,7 @@
         </header>
         <div class="plan__price"><span class="plan__pre">vanaf</span><b>€3.997</b><span class="plan__once">eenmalig, excl. btw · op aanvraag</span></div>
         <p class="plan__care">+ vanaf <b>€199</b> per maand <span>· excl. btw</span></p>
-        <div class="plan__extra"><p class="plan__extra-kop">Alle 14: +4 bovenop Pro</p><ul><li><img src="img/team/bram-bedrijfsleider-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Bram</b>bedrijfsleider</span></li><li><img src="img/team/petra-personeel-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Petra</b>personeel</span></li><li><img src="img/team/ivo-inkoop-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Ivo</b>inkoop</span></li><li><img src="img/team/waakhond-willem-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Willem</b>bewaking</span></li></ul></div>
+        <div class="plan__extra"><p class="plan__extra-kop">Alle 16: +4 bovenop Pro</p><ul><li><img src="img/team/bram-bedrijfsleider-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Bram</b>bedrijfsleider</span></li><li><img src="img/team/vera-verkoop-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Vera</b>verkoop</span></li><li><img src="img/team/wout-werkvoorbereiding-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Wout</b>werkvoorbereiding</span></li><li><img src="img/team/waakhond-willem-128.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Willem</b>bewaking</span></li></ul></div>
         <ul class="ticks">
           <li><b>Alles van Pro</b>, en je maakt je eigen assistent</li>
           <li>Rapport: assistent en mens eerlijk vergeleken</li>
@@ -1002,7 +1023,7 @@
             <tr><th scope="row">Website: aanvragen, berichten en afspraken komen meteen in je inbox</th><td class="n">Nee</td><td>Je eigen site uitbreiden, of een van onze 5 ontwerpen</td><td>Op maat, 2 correctierondes</td><td>Op maat, 2 correctierondes</td></tr>
             <tr><th scope="row">Reviewverzoek na de klus</th><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
             <tr><th scope="row">Proefperiode: start met 20%</th><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th scope="row">Kantoor: zie je team werken</th><td class="n">Nee</td><td>6 assistenten</td><td>10 assistenten</td><td>Alle 14, met afdelingen</td></tr>
+            <tr><th scope="row">Kantoor: zie je team werken</th><td class="n">Nee</td><td>8 assistenten</td><td>12 assistenten</td><td>Alle 16, met afdelingen</td></tr>
             <tr><th scope="row">Overzicht met cijfers en rapporten</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
             <tr><th scope="row">Takenbord</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
             <tr><th scope="row">Ochtendbrief</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
@@ -1013,9 +1034,11 @@
             <tr><th scope="row">Bewaking: wij houden in de gaten of alles draait (in het maandbedrag)</th><td>Basis: elke 5 minuten een controle</td><td>Basis: elke 5 minuten een controle</td><td>Basis: elke 5 minuten een controle</td><td>Uitgebreid: eigen bewakingsscherm, steekproef van antwoorden en noodknop per afdeling</td></tr>
             <tr><th scope="row">Back-up elke nacht, de laatste 30 bewaard (in het maandbedrag)</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td><td>Ja, met hersteltest</td></tr>
             <tr><th scope="row">Bob Boekhouder: bonnetjes, btw-overzicht en betalingen</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th scope="row">Mila Marketing: posts, Google-profiel en reviews</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-            <tr><th scope="row">Petra Personeel: roosters, verlof en uren</th><td class="n">Nee</td><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td></tr>
-            <tr><th scope="row">Ivo Inkoop: materiaal, leveranciers en leveringen</th><td class="n">Nee</td><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td></tr>
+            <tr><th scope="row">Mila Marketing: posts, Google-profiel en reviews</th><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+            <tr><th scope="row">Petra Personeel: roosters, verlof en uren</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+            <tr><th scope="row">Ivo Inkoop: materiaal, leveranciers en leveringen</th><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+            <tr><th scope="row">Vera Verkoop: nieuwe klanten benaderen</th><td class="n">Nee</td><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td></tr>
+            <tr><th scope="row">Wout Werkvoorbereiding: materiaal, planning en overdracht per klus</th><td class="n">Nee</td><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td></tr>
             <tr><th scope="row">Tessa Testklant (test je team)</th><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td><td class="y">Ja</td></tr>
             <tr><th scope="row">Maatwerk-koppelingen</th><td class="n">Nee</td><td class="n">Nee</td><td class="n">Nee</td><td class="y">Ja</td></tr>
           </tbody>

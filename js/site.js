@@ -694,9 +694,9 @@ function afspraakPostKoppen(basis) {
   var tierStatus = $("[data-tier-status]");
   var tierText = {
     1: "In Solo werken 4 assistenten voor je.",
-    2: "In Plus werken 6 assistenten voor je.",
-    3: "In Pro werken 10 assistenten voor je.",
-    4: "In HQ werken alle 14 assistenten voor je, en je maakt je eigen assistent erbij."
+    2: "In Plus werken 8 assistenten voor je.",
+    3: "In Pro werken 12 assistenten voor je.",
+    4: "In HQ werken alle 16 assistenten voor je, en je maakt je eigen assistent erbij."
   };
   function setTier(t) {
     tierBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tier") === String(t))); });
@@ -841,9 +841,9 @@ function afspraakPostKoppen(basis) {
     var teamTekst = {
       0: "Het hele team. Kies een pakket en zie wie er voor je werkt.",
       1: "In Solo werken 4 assistenten voor je: Karel, Olivia, Henk en Anne.",
-      2: "In Plus werken 6 assistenten voor je: die van Solo, plus Pieter en Rosa.",
-      3: "In Pro werken 10 assistenten voor je: die van Plus, plus Cees, Bob, Mila en Tessa.",
-      4: "In HQ werken alle 14 voor je, met Bram als bedrijfsleider. En je maakt je eigen assistent erbij."
+      2: "In Plus werken 8 assistenten voor je: die van Solo, plus Pieter, Rosa, Mila en Ivo.",
+      3: "In Pro werken 12 assistenten voor je: die van Plus, plus Petra, Cees, Bob en Tessa.",
+      4: "In HQ werken alle 16 voor je: ook Vera, Wout, Willem en Bram als bedrijfsleider. En je maakt je eigen assistent erbij."
     };
     var zetTeam = function (t) {
       teamKnoppen.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-tier") === t)); });

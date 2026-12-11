@@ -82,17 +82,19 @@
     { id: "willem", rol: "De waakhond: kijkt elke dag of alles draait en of de back-up binnen is.", pak: "hq", naam: "Willem", vol: "Waakhond Willem", slug: "waakhond-willem", kamer: "kwaliteit", kleur: "#5A6170", staat: "ronde", wat: "snuffelt na of alles draait", kort: "Snuffelt alles na" },
     { id: "tessa", rol: "Test je team als nepklant en geeft een rapportcijfer.", pak: "pro", naam: "Tessa", vol: "Tessa Testklant", slug: "tessa-testklant", kamer: "kwaliteit", kleur: "#6B6F76", staat: "klaar", wat: "wacht op de volgende testronde", kort: "Klaar" },
     { id: "bob", rol: "Verwerkt je bonnetjes, zet het btw-overzicht klaar en ziet wat betaald is.", pak: "pro", naam: "Bob", vol: "Bob Boekhouder", slug: "bob-boekhouder", kamer: "administratie", kleur: "#3D4F7A", staat: "bezig", wat: "verwerkt een bonnetje", kort: "Bon verwerken" },
-    { id: "mila", rol: "Maakt posts van je klussen en zet antwoorden op reviews klaar.", pak: "pro", naam: "Mila", vol: "Mila Marketing", slug: "mila-marketing", kamer: "verkoop", kleur: "#B08A3A", staat: "bezig", wat: "maakt een post van de badkamerklus", kort: "Post maken" },
-    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "hq", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "kwaliteit", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
-    { id: "petra", rol: "Maakt roosters, regelt verlofaanvragen en houdt de uren bij.", pak: "hq", naam: "Petra", vol: "Petra Personeel", slug: "petra-personeel", kamer: "kwaliteit", kleur: "#2F6B6B", staat: "klaar", wat: "heeft het rooster van volgende week klaar", kort: "Klaar" }
+    { id: "mila", rol: "Maakt posts van je klussen en zet antwoorden op reviews klaar.", pak: "plus", naam: "Mila", vol: "Mila Marketing", slug: "mila-marketing", kamer: "verkoop", kleur: "#B08A3A", staat: "bezig", wat: "maakt een post van de badkamerklus", kort: "Post maken" },
+    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "plus", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "kwaliteit", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
+    { id: "petra", rol: "Maakt roosters, regelt verlofaanvragen en houdt de uren bij.", pak: "pro", naam: "Petra", vol: "Petra Personeel", slug: "petra-personeel", kamer: "kwaliteit", kleur: "#2F6B6B", staat: "klaar", wat: "heeft het rooster van volgende week klaar", kort: "Klaar" },
+    { id: "vera", rol: "Zoekt nieuwe klanten, stuurt het eerste bericht en plant het gesprek.", pak: "hq", naam: "Vera", vol: "Vera Verkoop", slug: "vera-verkoop", kamer: "verkoop", kleur: "#0E6E6E", staat: "bezig", wat: "stuurt een aannemer een eerste bericht", kort: "Nieuwe klant benaderen" },
+    { id: "wout", rol: "Bereidt elke klus voor: materiaal, planning en overdracht naar je ploegen.", pak: "hq", naam: "Wout", vol: "Wout Werkvoorbereiding", slug: "wout-werkvoorbereiding", kamer: "kwaliteit", kleur: "#C2702E", staat: "bezig", wat: "zet de klus van dinsdag klaar", kort: "Klus voorbereiden" }
   ];
   var start = JSON.parse(JSON.stringify(team));
 
-  // Bureaus: per kamer op een rij, gecentreerd (zoals in de app). Hoogstens 3 per kamer; Willem heeft geen bureau.
+  // Bureaus: per kamer op een rij, gecentreerd (zoals in de app). Hoogstens 4 per kamer (dan smallere bureaus); Willem heeft geen bureau.
   var BUREAU = {};
   ["klantcontact", "verkoop", "administratie", "kwaliteit"].forEach(function (kid) {
     var k = K[kid], hier = team.filter(function (t) { return t.kamer === kid && t.id !== "willem"; });
-    var b = 1.6, tus = hier.length === 3 ? 0.35 : 1.1, breed = hier.length * b + (hier.length - 1) * tus, x = k.x0 + (KAMER - breed) / 2;
+    var b = hier.length >= 4 ? 1.22 : 1.6, tus = hier.length >= 4 ? 0.2 : hier.length === 3 ? 0.35 : 1.1, breed = hier.length * b + (hier.length - 1) * tus, x = k.x0 + (KAMER - breed) / 2;
     hier.forEach(function (t, n) { var bx = x + n * (b + tus); BUREAU[t.id] = { x: bx, y: k.y0 + 1.5, b: b, d: 0.85, stoel: [bx + b / 2, k.y0 + 1.5 + 1.45], schermen: 1 }; });
   });
   BUREAU.bram = { x: K.leiding.x0 + 1.7, y: K.leiding.y0 + 1.5, b: 2.6, d: 1, stoel: [K.leiding.x0 + 3, K.leiding.y0 + 3.15], schermen: 2 };

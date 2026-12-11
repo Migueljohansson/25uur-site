@@ -2650,7 +2650,7 @@ html:has(#doel-personeel:checked) .plan[data-heet="personeel"] .plan__btn,html[d
   .emo .zm__lijst,.emo__status--nu,.onderzoek__lang,.vragen__kop>.intro,.final__avond,.team-status{display:none}
 }
 @media (min-width:1181px){
-  .team-rij{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+  .team-rij{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .plan__extra ul{grid-template-columns:1fr 1fr;gap:8px 6px}
   .plan__extra li{flex-direction:column;align-items:flex-start;gap:4px;font-size:13.5px}
   .plan__extra li b{display:block;margin:0}
@@ -2849,3 +2849,12 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
 /* Kop bovenaan: geen verlooptekst (background-clip:text viel in sommige browsers weg, waardoor "een uur bij." onzichtbaar was). Vaste kleur, altijd zichtbaar. */
 .hero__title .shine{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#BDB5FF;-webkit-text-fill-color:#BDB5FF;animation:none}
 .shine{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#BDB5FF;-webkit-text-fill-color:#BDB5FF;animation:none!important}
+/* Team 4x4 (één rij per pakket) op pc: foto links, label + naam ernaast, zodat de kaarten niet onnodig hoog zijn */
+@media (min-width:1181px){
+  .team-rij .tk__knop{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;column-gap:14px;row-gap:4px;align-items:center;padding:14px 16px 16px}
+  .team-rij .tk__top{display:contents}
+  .team-rij .tk__ava{grid-column:1;grid-row:1/3}
+  .team-rij .tk__pak{grid-column:2;grid-row:1;justify-self:start;align-self:end}
+  .team-rij .tk__naam{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+  .team-rij .tk__stapel{grid-column:1/-1;grid-row:3;align-self:start;margin-top:8px}
+}
