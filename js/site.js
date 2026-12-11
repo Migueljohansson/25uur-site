@@ -935,7 +935,7 @@ function afspraakPostKoppen(basis) {
     root.innerHTML =
       '<div class="planner__kop"><p class="booking__title"><svg width="18" height="18" aria-hidden="true"><use href="#i-spark"/></svg>Kies een moment voor je kennismaking</p>' +
  "</div>" +
-      '<p class="planner__sub">' + "30 minuten, gratis. Alle tijden in Nederlandse tijd." + (formulierEcht ? ' <button type="button" class="booking__wissel" data-naar-formulier>Liever gebeld worden?</button>' : "") + "</p>" +
+      '<p class="planner__sub">' + "30 minuten, gratis. Alle tijden in Nederlandse tijd." + "</p>" +
       '<div class="planner__stap" data-pl-stap="dag"><p class="planner__h" id="pl-dag-h"><span>1</span>Kies een dag</p>' +
       '<div class="planner__dagen" role="group" aria-labelledby="pl-dag-h" data-pl-dagen><p class="planner__laden">Agenda laden…</p></div></div>' +
       '<div class="planner__stap" data-pl-stap="tijd" hidden><p class="planner__h" id="pl-tijd-h"><span>2</span>Kies een tijd <small data-pl-dagnaam></small></p>' +
