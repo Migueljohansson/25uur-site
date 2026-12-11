@@ -2826,3 +2826,7 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
 /* Mobiel: zijwaarts vegen in het kantoor wisselt van afdeling, maar laat de pagina nooit zijwaarts meeschuiven */
 @supports (overflow:clip){html{overflow-x:clip}}
 .kd-venster{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
+/* Voetnootcijfer: wel hoger, maar zonder de regel op te rekken */
+.fn{vertical-align:baseline;position:relative;top:-.45em}
+/* Telefoon: footerkolommen over de volle breedte (geen afgebroken "Algemene voorwaarden") */
+@media (max-width:980px){.footer__col{grid-column:1/-1}}
