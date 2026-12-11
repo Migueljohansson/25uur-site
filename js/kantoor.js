@@ -6,7 +6,7 @@
  * gezicht van de medewerker (img/team/<slug>-128.webp).
  * Kantoor v2 (10 dec 2026): rijkere kamers, zachte lichtbundels, een echte koffiekamer, het Brein als boekenwand,
  * serverkasten bij Kwaliteit. Kamers zoals in de app (app/lib/kantoor-iso.ts, HQ): rechtsvoor "Personeel en inkoop"
- * met Petra, Ivo en Wout; Kwaliteit met Tessa en Waakhond Willem. Lopen gaat met een natuurlijke gang: route om meubels heen (A* op een raster),
+ * met Petra, Ivo en Wout; Kwaliteit met Waakhond Willem. Samantha zit bij Karel in Klantcontact. Lopen gaat met een natuurlijke gang: route om meubels heen (A* op een raster),
  * ronde bochten, optrekken en afremmen, wiegen per pas, beentjes en armen die meebewegen, kijkrichting, af en toe
  * even stilstaan. Alles met transform (één requestAnimationFrame-lus, alleen als er iets beweegt).
  * Respecteert prefers-reduced-motion (stil beeld), heeft een knop om de animaties uit te zetten en staat stil buiten beeld.
@@ -75,16 +75,16 @@
     { id: "karel", rol: "Beantwoordt elke aanvraag, meestal binnen een paar minuten, ook ’s avonds.", pak: "solo", naam: "Karel", vol: "Karel Klantenservice", slug: "karel-klantenservice", kamer: "klantcontact", kleur: "#0F766E", staat: "bezig", wat: "beantwoordt een bericht", kort: "Antwoord typen" },
     { id: "pieter", rol: "Plant afspraken binnen jouw werktijden en herinnert de klant.", pak: "plus", naam: "Pieter", vol: "Pieter Planning", slug: "pieter-planning", kamer: "klantcontact", kleur: "#6B4E71", staat: "bezig", wat: "plant een afspraak", kort: "Afspraak plannen" },
     { id: "rosa", rol: "Vraagt na de klus hoe het ging, en om een review als de klant blij is.", pak: "plus", naam: "Rosa", vol: "Rosa Review", slug: "rosa-review", kamer: "klantcontact", kleur: "#9A6B6B", staat: "pauze", wat: "staat op pauze", kort: "Pauze" },
+    { id: "samantha", rol: "Reageert op comments onder je posts en beantwoordt de berichten op Instagram en Messenger.", pak: "plus", naam: "Samantha", vol: "Samantha Social Media", slug: "samantha-social-media", kamer: "klantcontact", kleur: "#A34D7A", staat: "bezig", wat: "beantwoordt een comment onder je laatste post", kort: "Comment beantwoorden" },
     { id: "olivia", rol: "Rekent met jouw prijzen en zet de offerte voor je klaar.", pak: "solo", naam: "Olivia", vol: "Olivia Offerte", slug: "olivia-offerte", kamer: "verkoop", kleur: "#3D5A80", staat: "wacht", wat: "offerte wacht op jouw goedkeuring", kort: "Wacht op jou" },
     { id: "henk", rol: "Volgt offertes op, op dag 3, 7 en 14. Stopt zodra de klant antwoordt.", pak: "solo", naam: "Henk", vol: "Henk Herinnering", slug: "henk-herinnering", kamer: "verkoop", kleur: "#5F7A61", staat: "bezig", wat: "volgt een offerte op", kort: "Opvolgen" },
     { id: "anne", rol: "Maakt van jouw spraakbericht een nette factuur.", pak: "solo", naam: "Anne", vol: "Anne Administratie", slug: "anne-administratie", kamer: "administratie", kleur: "#B5654A", staat: "wacht", wat: "factuur wacht op jouw goedkeuring", kort: "Wacht op jou" },
     { id: "cees", rol: "Zet je cijfers op een rij en schrijft je ochtendbrief.", pak: "pro", naam: "Cees", vol: "Cees Cijfers", slug: "cees-cijfers", kamer: "administratie", kleur: "#A68A64", staat: "bezig", wat: "schrijft een overzicht", kort: "Overzicht maken" },
     { id: "bram", rol: "Verdeelt het werk en praat met jou. Over geld en mensen beslis jij.", pak: "hq", naam: "Bram", vol: "Bram Bedrijfsleider", slug: "bram-bedrijfsleider", kamer: "leiding", kleur: "#5A6170", staat: "bezig", wat: "verdeelt het werk", kort: "Werk verdelen" },
-    { id: "willem", rol: "De waakhond: kijkt elke dag of alles draait en of de back-up binnen is.", pak: "hq", naam: "Willem", vol: "Waakhond Willem", slug: "waakhond-willem", kamer: "kwaliteit", kleur: "#5A6170", staat: "ronde", wat: "snuffelt na of alles draait", kort: "Snuffelt alles na" },
-    { id: "tessa", rol: "Test je team als nepklant en geeft een rapportcijfer.", pak: "pro", naam: "Tessa", vol: "Tessa Testklant", slug: "tessa-testklant", kamer: "kwaliteit", kleur: "#6B6F76", staat: "klaar", wat: "wacht op de volgende testronde", kort: "Klaar" },
+    { id: "willem", rol: "De waakhond: kijkt elke dag of alles draait en of de back-up binnen is. Test je team ook als nepklant.", pak: "hq", naam: "Willem", vol: "Waakhond Willem", slug: "waakhond-willem", kamer: "kwaliteit", kleur: "#5A6170", staat: "ronde", wat: "snuffelt na of alles draait", kort: "Snuffelt alles na" },
     { id: "bob", rol: "Verwerkt je bonnetjes, zet het btw-overzicht klaar en ziet wat betaald is.", pak: "pro", naam: "Bob", vol: "Bob Boekhouder", slug: "bob-boekhouder", kamer: "administratie", kleur: "#3D4F7A", staat: "bezig", wat: "verwerkt een bonnetje", kort: "Bon verwerken" },
     { id: "mila", rol: "Maakt posts van je klussen en zet antwoorden op reviews klaar.", pak: "plus", naam: "Mila", vol: "Mila Marketing", slug: "mila-marketing", kamer: "verkoop", kleur: "#B08A3A", staat: "bezig", wat: "maakt een post van de badkamerklus", kort: "Post maken" },
-    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "plus", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "personeel", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
+    { id: "ivo", rol: "Zet het materiaal per klus klaar en vergelijkt je leveranciers.", pak: "pro", naam: "Ivo", vol: "Ivo Inkoop", slug: "ivo-inkoop", kamer: "personeel", kleur: "#4E6B3A", staat: "bezig", wat: "zet de bestelling voor de badkamer klaar", kort: "Bestelling klaarzetten" },
     { id: "petra", rol: "Maakt roosters, regelt verlofaanvragen en houdt de uren bij.", pak: "pro", naam: "Petra", vol: "Petra Personeel", slug: "petra-personeel", kamer: "personeel", kleur: "#2F6B6B", staat: "klaar", wat: "heeft het rooster van volgende week klaar", kort: "Klaar" },
     { id: "vera", rol: "Benadert nieuwe klanten uit jouw lijst, na jouw akkoord.", pak: "hq", naam: "Vera", vol: "Vera Verkoop", slug: "vera-verkoop", kamer: "verkoop", kleur: "#0E6E6E", staat: "bezig", wat: "zet een bericht klaar voor jouw akkoord", kort: "Nieuwe klant benaderen" },
     { id: "wout", rol: "Maakt per klus een werkbriefje: wat, wie er staat ingepland en welk materiaal er is of mist. Hij bestelt en plant niet zelf.", pak: "hq", naam: "Wout", vol: "Wout Werkvoorbereiding", slug: "wout-werkvoorbereiding", kamer: "personeel", kleur: "#C2702E", staat: "bezig", wat: "maakt het werkbriefje voor dinsdag", kort: "Werkbriefje maken" }
@@ -839,19 +839,19 @@
     });
     if (gekozenId) vulInfo(lid(gekozenId));
   }
-  // Beginbeeld: iedereen aan zijn bureau, Rosa op de bank, Tessa en Petra even aan de koffie (ook het stille beeld).
+  // Beginbeeld: iedereen aan zijn bureau, Rosa op de bank, Petra even aan de koffie (ook het stille beeld).
   function begin() {
     team.forEach(function (t) {
       var e = el[t.id];
       if (t.id === "willem") { e.p = reduce ? WILLEM_STIL : RONDJE[0]; zetPlek(e, e.p); klasse(e, reduce ? "zit-hond" : ""); e.bal.style.transform = naar(e.p); return; }
       e.p = thuis(t); zetPlek(e, e.p); aankomst(t.id, thuisHouding(t)); e.kaart.classList.remove("is-weg");
     });
-    [["tessa", 0, 8], ["petra", 4, 11]].forEach(function (r) {
+    [["petra", 4, 11]].forEach(function (r) {
       var e = el[r[0]], s = PLEK.koffie[r[1]];
       bezet[s.k] = r[0]; e.taak = { sleutel: s.k, fase: "daar", tot: r[2] }; e.laatsteLoop = 0;
       e.p = s.p; zetPlek(e, e.p); aankomst(r[0], s.h); e.kaart.classList.remove("is-weg");
     });
-    zeg("karel", "Mail beantwoorden"); zeg("bob", "Bon verwerken"); zeg("mila", "Post maken"); zeg("tessa", "Koffie ☕"); zeg("olivia", "Wacht op jou", true);
+    zeg("karel", "Mail beantwoorden"); zeg("bob", "Bon verwerken"); zeg("mila", "Post maken"); zeg("petra", "Koffie ☕"); zeg("olivia", "Wacht op jou", true);
     bijwerken();
   }
 
@@ -947,7 +947,9 @@
     ["karel", "bezig", "beantwoordt een bericht", "Instagram-bericht", "Karel beantwoordt een bericht via Instagram"],
     ["cees", "bezig", "schrijft een overzicht", "Overzicht maken", "Cees schrijft een overzicht"],
     ["bob", "klaar", "wacht op nieuw werk", "Klaar", "Bob heeft 3 bonnetjes verwerkt"],
+    ["samantha", "bezig", "beantwoordt een comment onder je laatste post", "Comment beantwoorden", "Samantha beantwoordt een comment onder je laatste post"],
     ["mila", "wacht", "post wacht op jouw goedkeuring", "Wacht op jou", "Mila: post over de badkamer wacht op jouw akkoord"],
+    ["samantha", "klaar", "wacht op nieuw werk", "Klaar", "Samantha stuurt een privébericht met de details naar iemand die reageerde"],
     ["ivo", "klaar", "wacht op nieuw werk", "Klaar", "Ivo: tegels besteld na jouw akkoord, levering donderdag"],
     ["wout", "klaar", "wacht op nieuw werk", "Klaar", "Wout: werkbriefje voor dinsdag klaar, alleen de kitspuit mist nog"],
     ["petra", "bezig", "verwerkt een verlofaanvraag", "Verlof regelen", "Petra zet het verlof van Kim in het rooster"],

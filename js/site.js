@@ -849,8 +849,8 @@ function afspraakPostKoppen(basis) {
     var teamTekst = {
       0: "Het hele team. Kies een pakket en zie wie er voor je werkt.",
       1: "In Solo werken 4 assistenten voor je: Karel, Olivia, Henk en Anne.",
-      2: "In Plus werken 8 assistenten voor je: die van Solo, plus Pieter, Rosa, Mila en Ivo.",
-      3: "In Pro werken 12 assistenten voor je: die van Plus, plus Petra, Cees, Bob en Tessa.",
+      2: "In Plus werken 8 assistenten voor je: die van Solo, plus Pieter, Rosa, Mila en Samantha.",
+      3: "In Pro werken 12 assistenten voor je: die van Plus, plus Petra, Cees, Bob en Ivo.",
       4: "In HQ werken alle 16 voor je: ook Vera, Wout, Willem en Bram als bedrijfsleider. En je maakt je eigen assistent erbij."
     };
     var zetTeam = function (t) {
