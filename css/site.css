@@ -2830,3 +2830,17 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
 .fn{vertical-align:baseline;position:relative;top:-.45em}
 /* Telefoon: footerkolommen over de volle breedte (geen afgebroken "Algemene voorwaarden") */
 @media (max-width:980px){.footer__col{grid-column:1/-1}}
+
+/* Eindbeoordeling: rustiger en rechter op groot scherm en telefoon */
+.vakken__alle--breed .vakken__groep:first-child{grid-column:1/-1}
+.vk-pakket{align-items:start}
+.vk-duo>.vk-box{margin-top:0}
+.footer__sources ol a{display:inline}
+.how__tijd{min-width:9.5ch}
+@media (max-width:600px){
+  #veilig .modes__list{margin-top:20px;align-items:flex-start}
+  .plans{align-items:stretch}
+  .plans .plan{display:flex;flex-direction:column}
+  .plans .plan .btn{margin-top:auto}
+}
+.footer__sources ol a{padding:5px 0;line-height:1.6}
