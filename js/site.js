@@ -33,7 +33,7 @@
    Advies bij de installatie: vul AFSPRAAK_URL én AANVRAAG_URL in. Dan kiest de bezoeker een moment in de agenda,
    of laat hij zijn nummer achter ("Liever gebeld worden?"). Is niets ingevuld, dan staat er het formulier met
    bovenaan "Voorbeeld: dit formulier verstuurt nog niets" (geen verzonnen tijden). */
-const AFSPRAAK_URL = ""; // TODO: na de uitrol de URL van de Apps Script-web-app (deploy/apps-script/LEESMIJ.md)
+const AFSPRAAK_URL = "https://script.google.com/macros/s/AKfycbzDatyEtEtHZ0rTEdFjZXWVTtpxguwIzuuDz2PcRuPZTjxauAosstxP0FxU7BTMsc8o/exec"; // Apps Script-web-app "25uur agenda" (deploy/apps-script)
 const AANVRAAG_URL = "";
 const CONTACT_MAIL = "info@25uur.nl";
 const TELLER_URL = "";
