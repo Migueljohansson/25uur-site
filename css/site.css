@@ -2822,3 +2822,7 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
 .footer__gegevens .footer__contact a{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:981px){.footer__sources>summary.footer__h{min-height:44px;display:flex;align-items:flex-start}}
 @media (min-width:981px){.footer__sources>summary.footer__h+ol{margin-top:-14px}}
+
+/* Mobiel: zijwaarts vegen in het kantoor wisselt van afdeling, maar laat de pagina nooit zijwaarts meeschuiven */
+@supports (overflow:clip){html{overflow-x:clip}}
+.kd-venster{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
