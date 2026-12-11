@@ -2844,3 +2844,5 @@ html[data-boeking="agenda"] [data-boeking-toon="bellen"]{display:none}
   .plans .plan .btn{margin-top:auto}
 }
 .footer__sources ol a{padding:5px 0;line-height:1.6}
+/* Gekozen doelgroep: wit op een iets diepere paars (contrast ≥ 4,5) */
+html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-personeel:checked) .hero-doel__optie[for=doel-personeel],html[data-doelgroep="zzp"] .hero-doel__optie[for=doel-zzp],html[data-doelgroep="personeel"] .hero-doel__optie[for=doel-personeel]{background:#6252DB}
