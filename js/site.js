@@ -1479,7 +1479,7 @@ function afspraakPostKoppen(basis) {
   /* ---------- Licht thema: het ochtendbeeld (07:30) in plaats van de avond (21:47) ----------
      De lichte versies staan klaar in data-licht-src, data-licht-srcset en data-licht-alt. Volgt de telefoon,
      ook als die tijdens het kijken wisselt. */
-  var lichtMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  var lichtMq = null; // altijd donker (keuze Miguel, 11 dec 2026); het lichte thema staat uit
   var zetDagdeel = function () {
     var licht = !!(lichtMq && lichtMq.matches);
     $$("[data-licht-srcset],[data-licht-src],[data-licht-alt]").forEach(function (el) {
