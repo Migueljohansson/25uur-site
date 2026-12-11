@@ -883,16 +883,7 @@ function afspraakPostKoppen(basis) {
     }
   }
 
-  /* ---------- Pakketten: aanbeveling per doelgroep; op de telefoon naar het passende pakket vegen ---------- */
-  var plansBox = $(".plans");
-  function naarAanrader(d, direct) {
-    if (!plansBox || plansBox.scrollWidth <= plansBox.clientWidth + 4) return;
-    var doelKaart = $('.plan[data-heet="' + d + '"]', plansBox);
-    // Laat links een stukje van de vorige kaart zien, zodat duidelijk is dat er meer is.
-    if (doelKaart) plansBox.scrollTo({ left: Math.max(0, doelKaart.offsetLeft - plansBox.offsetLeft - 40), behavior: reduce || direct ? "auto" : "smooth" });
-  }
-  doelLuisteraars.push(function (d) { naarAanrader(d); });
-  if (plansBox) { naarAanrader(doelgroep, true); window.addEventListener("load", function () { naarAanrader(doelgroep, true); }); }
+  /* Pakketten: geen aanrader meer (besluit eigenaar 11 dec 2026): de bezoeker kiest vrij uit vier pakketten. */
 
   /* ---------- Telefoon: nooit twee knoppen "Plan een kennismaking" tegelijk in beeld ----------
      De knop in de bovenbalk gaat weg zodra er een andere kennismakingsknop in beeld is (of als er een vaste knop is).
