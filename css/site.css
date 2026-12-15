@@ -2928,3 +2928,9 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
 .plan__lijst .plan__plus{margin-top:16px}
 .plan__lijst>.ticks{flex:none}
 @supports (grid-template-rows:subgrid){@media (min-width:1181px){.plan>.plan__lijst{align-self:start}}}
+/* Afwerking 15 dec 2026: wie pauze heeft blijft in kleur (grijs las als "kapot"); een koffie-badge laat de pauze zien */
+.kd-wie.is-pauze .kd-gezicht,.kd-rij.is-pauze .kd-gezicht{filter:none;opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.kd-pop.rust .kd-hoofd{filter:none;opacity:1}
+.kd-wie{position:relative}
+.kd-wie.is-pauze::after{content:"\2615";position:absolute;top:2px;left:calc(50% + 9px);width:20px;height:20px;border-radius:50%;background:#1c1d2b;border:1px solid rgba(255,255,255,.28);font-size:11px;line-height:18px;text-align:center}
+.kd-rij.is-pauze .kd-gezicht{position:relative}
