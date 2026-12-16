@@ -2984,3 +2984,6 @@ span.kd-hond{position:absolute;left:0;bottom:calc(var(--t)*.12);width:100%;heigh
 .kd-hond .kd-staart svg,.kd-hond .kd-hondsvg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 /* Brede schermen: "Personeel en inkoop" iets naar links, zodat het de tafelvoetbaltafel in de Spelletjeskamer niet raakt */
 @media (min-width:720px){#kantoor .kd-label--pi{transform:translate(calc(-50% - var(--t)*.8),-50%)}}
+/* 16 dec 2026: snel tikken in het kantoor (pijltjes, gezichten, knoppen) mag op de telefoon nooit de pagina laten inzoomen (dubbeltik-zoom van Safari); knijpen om te zoomen blijft werken */
+.kd-kaart,.kd-zij,.kd-balk,.kd-lijst--wie,.kd-pil,.kd-orb{touch-action:manipulation}
+.kd-kaart button,.kd-zij button,.kd-lijst--wie button,.kd-lijst--wie a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
