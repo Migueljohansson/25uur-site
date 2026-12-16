@@ -154,6 +154,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .dial svg{width:100%;height:100%;overflow:visible}
 .dial__spin{transform-origin:500px 500px;animation:spin 140s linear infinite}
 .dial__hand{transform-origin:500px 500px;animation:spin 25s linear infinite}
+.dial.is-stil .dial__spin,.dial.is-stil .dial__hand{animation-play-state:paused}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .hero__inner{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -1171,8 +1172,6 @@ input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:4px;
 .kd-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font:500 13px/1 var(--f-display);color:rgba(237,237,242,.78);background:rgba(11,12,20,.8);z-index:3000}
 .kd-label.is-druk{color:var(--text)}
 .kd-label.is-druk::before{content:"";width:6px;height:6px;border-radius:999px;background:#8B7CFF;box-shadow:0 0 10px #8B7CFF}
-.kd-bordlabel{color:#F2B36B;border:1px solid rgba(242,179,107,.4)}
-.kd-bordlabel b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;font:600 11px/1 var(--f-mono);color:#17191c;background:#F2B36B}
 /* Groot scherm */
 .kd-anker{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .kd-geld{position:absolute;left:0;top:0;width:calc(var(--t)*7.6);transform:translate(-50%,-100%);display:grid;gap:2px;border-radius:calc(var(--t)*.28);padding:calc(var(--t)*.32) calc(var(--t)*.42) calc(var(--t)*.36);background:radial-gradient(120% 120% at 0 0,rgba(139,124,255,.24),transparent 65%),linear-gradient(180deg,#151627,#0c0d17);border:1px solid rgba(139,124,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 0 calc(var(--t)*1.2) rgba(139,124,255,.38),inset 0 1px 0 rgba(255,255,255,.08);color:#ededf2}
@@ -2333,7 +2332,6 @@ html.js:not([data-doel-gekozen]) .doel__optie:hover{border-color:rgba(185,176,25
 .kd-wolk{display:none!important}
 @media (prefers-reduced-motion:reduce){.kd-feed li.kd-feed__rij:first-child{animation:none}}
 .kd-kaartje.is-boven .kd-naam{top:auto;bottom:calc(var(--t)*2.55)}
-.kd-bordlabel{display:none!important}
 
 .vragen__kop .who.who--kort{flex:1;display:grid;align-content:start;margin-top:clamp(20px,2.4vw,28px)}
 .vragen__kop .who--kort .who__photo{grid-row:1/3;align-self:center}
@@ -2441,7 +2439,7 @@ html.js:not([data-doel-gekozen]) .doel__optie:hover{border-color:rgba(185,176,25
 .kd-ballon.is-wacht{color:#F6D2A6;border-color:rgba(242,179,107,.8);box-shadow:0 8px 22px -12px rgba(242,179,107,.8)}
 .kd-ballon.is-staart::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#10111b;border-right:1px solid rgba(139,124,255,.55);border-bottom:1px solid rgba(139,124,255,.55);transform:translateX(-50%) rotate(45deg)}
 .kd-ballon.is-wacht.is-staart::after{border-color:rgba(242,179,107,.8)}
-/* Extra's: belletje bij Karel, envelop naar jouw bureau, +1 bij Klaar */
+/* Extra's: belletje bij Karel, envelop naar het bord "Voor jou" in Kwaliteit, +1 bij Klaar */
 .kd-bel{position:absolute;width:calc(var(--t)*.62);height:calc(var(--t)*.62);z-index:2900;opacity:0;transform:translate(-50%,-100%)}
 .kd-bel svg{display:block;width:100%;height:100%}
 .kd-bel.is-aan{animation:kd-bel 1.8s ease-out forwards}
@@ -2522,7 +2520,7 @@ html:has(#doel-personeel:checked) .plan[data-heet="personeel"] .plan__btn,html[d
 
 /* Kantoor: tik op een poppetje of in "Wie doet wat" = kaartje; op de telefoon kamer voor kamer */
 .kd-venster{position:relative;overflow:hidden}
-.kd-venster .kd-podium{transition:transform .55s var(--ease-out)}
+.kd-venster .kd-podium.is-glijdt{transition:transform .34s cubic-bezier(.2,0,0,1)}
 .kd-tik{position:absolute;left:calc(var(--t)*-.8);bottom:calc(var(--t)*-.3);width:calc(var(--t)*1.6);height:calc(var(--t)*3);min-width:24px;min-height:24px;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;pointer-events:auto}
 .kd-tik:hover{background:rgba(139,124,255,.12)}
 .kd-pop.is-gekozen .kd-voet::after{border-color:#7DD3FC;opacity:1;border-width:2.5px}
@@ -2867,6 +2865,7 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
 @media (min-width:720px) and (max-width:1079.98px){#kantoor .kd-kaart{max-width:none}}
 /* Kantoor op de telefoon: geen halve woorden van buurkamers tegen de rand; kamernaam altijd op één regel */
 #kantoor .kd-label.is-buiten,#kantoor .kd-naam.is-buiten,#kantoor .kd-ballon.is-buiten{visibility:hidden}
+@media (max-width:719.98px){#kantoor .kd-label,#kantoor .kd-naam{transition:opacity .18s ease,visibility 0s}#kantoor .kd-label.is-buiten,#kantoor .kd-naam.is-buiten{opacity:0;transition:opacity .18s ease,visibility 0s linear .18s}}
 @media (max-width:719.98px){
   .kd-kamers__naam{flex:1 1 auto;min-width:0;min-height:44px;justify-content:center}
   .kd-kamers__naam b,.kd-kamers__naam small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2934,3 +2933,54 @@ html:has(#doel-zzp:checked) .hero-doel__optie[for=doel-zzp],html:has(#doel-perso
 .kd-wie{position:relative}
 .kd-wie.is-pauze::after{content:"\2615";position:absolute;top:2px;left:calc(50% + 9px);width:20px;height:20px;border-radius:50%;background:#1c1d2b;border:1px solid rgba(255,255,255,.28);font-size:11px;line-height:18px;text-align:center}
 .kd-rij.is-pauze .kd-gezicht{position:relative}
+/* Kantoor 16 dec 2026: het bord "Voor jou" in Kwaliteit (met bewaking en de mand van Willem) en de Spelletjeskamer */
+.kd-bordband{fill:rgba(242,179,107,.1)}.kd-bordstip{fill:#F2B36B}
+.kd-bordkop{font:700 21px var(--f-display);letter-spacing:.01em;fill:#F6C27A}
+.kd-bew{fill:#0d1712;stroke:rgba(74,222,128,.25);stroke-width:.8}
+.kd-bewlijn{fill:none;stroke:#4ADE80;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+.kd-bewbalk{fill:#4ADE80;opacity:.7}.kd-bewstip{fill:#4ADE80}
+.kd-mand-r{fill:#5c3d28}.kd-mand{fill:#7a5236;stroke:rgba(255,255,255,.08);stroke-width:1}.kd-mandkussen{fill:#5446c4}
+.kd-pp-top{fill:#1d5a86;stroke:rgba(255,255,255,.1);stroke-width:1}.kd-pp-l{fill:#17466a}.kd-pp-r{fill:#123a57}
+.kd-pplijn{fill:none;stroke:rgba(230,236,245,.75);stroke-width:1.1}
+.kd-net{fill:rgba(232,230,242,.32);stroke:rgba(232,230,242,.5);stroke-width:.6}.kd-netrand{fill:none;stroke:#E8E6F2;stroke-width:1.4}
+.kd-ppgloed{opacity:.9}
+.kd-vb-top{fill:#4a3428}.kd-vb-l{fill:#3b2a22}.kd-vb-r{fill:#2e201a}
+.kd-veld{fill:#2e7d4f}.kd-veldlijn{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+.kd-stang{fill:none;stroke:#c9c9d6;stroke-width:1.6;stroke-linecap:round}.kd-greep{fill:#15161f}
+.kd-vbrood-top{fill:#f06a6a}.kd-vbrood-l{fill:#d94a4a}.kd-vbrood-r{fill:#b53a3a}
+.kd-vbblauw-top{fill:#6d95f0}.kd-vbblauw-l{fill:#4b7be6}.kd-vbblauw-r{fill:#3a62bd}
+.kd-arc1-top{fill:#25335e}.kd-arc1-l{fill:#1d2a4f}.kd-arc1-r{fill:#162040}
+.kd-arc2-top{fill:#352560}.kd-arc2-l{fill:#2a1d4f}.kd-arc2-r{fill:#211740}
+.kd-arcmarq{fill:#7DD3FC;opacity:.9}.kd-arcmarq--warm{fill:#F6C27A}
+.kd-arcscherm{opacity:.85}.kd-arcpix{fill:rgba(255,255,255,.85)}
+.kd-knopje{fill:#e64b4b}.kd-knopje--groen{fill:#4ADE80}
+.kd-zak1{fill:#5446c4}.kd-zak1b{fill:#6f60e6}.kd-zak2{fill:#267a72}.kd-zak2b{fill:#33a397}.kd-zak3{fill:#a95f26}.kd-zak3b{fill:#cf7a36}
+.kd-zakglans{fill:rgba(255,255,255,.18)}
+/* Pingpong: batje in de hand (alleen als er echt twee spelers staan) en een balletje dat stuitert (op de compositor) */
+.kd-batje{display:none;position:absolute;left:calc(50% + var(--t)*.38);bottom:calc(var(--t)*1.02);width:calc(var(--t)*.36);height:calc(var(--t)*.36);border-radius:50%;background:#d94a4a;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.28);transform-origin:30% 110%}
+.kd-batje::after{content:"";position:absolute;left:38%;top:88%;width:24%;height:55%;border-radius:2px;background:#c9a37a}
+.kd-pop.speelt .kd-batje{display:block;animation:kd-slag 1.15s ease-in-out infinite alternate}
+@keyframes kd-slag{from{transform:rotate(-30deg)}to{transform:rotate(22deg)}}
+.kd-ppbal{pointer-events:none}
+.kd-ppbal i{position:absolute;left:calc(var(--t)*-.08);top:calc(var(--t)*-.08);width:calc(var(--t)*.16);height:calc(var(--t)*.16);border-radius:50%;background:#fff7e8;box-shadow:0 0 4px rgba(255,247,232,.7)}
+@media (prefers-reduced-motion:reduce){.kd-ppbal{display:none}}
+/* Telefoon: het podium heeft een eigen laag (glijden op de compositor); de pijltjes reageren meteen */
+@media (max-width:719.98px){.kd-venster .kd-podium.is-glijdt,.kd-venster .kd-podium.is-sleept,.kd-venster .kd-podium.is-wisselt{will-change:transform}.kd-ppgloed{display:none}.kd-kamers{touch-action:manipulation}.kd-kamers__knop{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.kd-kamers__knop:active{background:rgba(139,124,255,.18)}}
+/* Arcadekasten liggen in een eigen svg tussen de mensen in (diepte zoals de mensen), zodat niemand "over" een kast loopt */
+.kd-voorgrond{position:absolute;inset:0;pointer-events:none}.kd-voorgrond svg{display:block;width:100%;height:100%;overflow:visible}
+/* Figuren: benen, armen, poten en staart zijn html (transform zonder layout per beeld); romp/lijf/kop blijven svg */
+span.kd-lijf{position:absolute;left:50%;bottom:calc(var(--t)*.22);width:calc(var(--t)*1.3);height:calc(var(--t)*1.17);transform:translateX(-50%)}
+.kd-lijf i{position:absolute;display:block;border-radius:999px}
+.kd-lijf .kd-been{left:32.5%;top:61.1%;width:15%;height:36.1%;background:color-mix(in srgb,var(--rol) 30%,#2a2c3c);transform-origin:50% 0}
+.kd-lijf .kd-been--r{left:52.5%}
+span.kd-romp{position:absolute;inset:0;transform-origin:50% 72%}
+.kd-lijf .kd-arm{left:10%;top:13.9%;width:15%;height:44.4%;background:color-mix(in srgb,var(--rol) 55%,#1f2030);transform-origin:50% 10%}
+.kd-lijf .kd-arm--r{left:75%}
+.kd-lijf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kd-pop.zit span.kd-romp,.kd-pop.typt span.kd-romp,.kd-pop.rust span.kd-romp{transform:translateY(9.3%)}
+span.kd-hond{position:absolute;left:0;bottom:calc(var(--t)*.12);width:100%;height:calc(var(--t)*1.306)}
+.kd-hond i.kd-poot{position:absolute;display:block;top:56.8%;width:8.6%;height:34.1%;border-radius:999px;background:#9A6A44;transform-origin:50% 0}
+.kd-hond .kd-staart{position:absolute;left:2.3%;top:5.7%;width:21.9%;height:43.2%;transform-origin:82% 87%}
+.kd-hond .kd-staart svg,.kd-hond .kd-hondsvg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* Brede schermen: "Personeel en inkoop" iets naar links, zodat het de tafelvoetbaltafel in de Spelletjeskamer niet raakt */
+@media (min-width:720px){#kantoor .kd-label--pi{transform:translate(calc(-50% - var(--t)*.8),-50%)}}

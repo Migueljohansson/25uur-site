@@ -10,6 +10,9 @@
  * ronde bochten, optrekken en afremmen, wiegen per pas, beentjes en armen die meebewegen, kijkrichting, af en toe
  * even stilstaan. Alles met transform (één requestAnimationFrame-lus, alleen als er iets beweegt).
  * Respecteert prefers-reduced-motion (stil beeld), heeft een knop om de animaties uit te zetten en staat stil buiten beeld.
+ * 16 dec 2026: "Jouw bureau" is de Spelletjeskamer geworden (pingpong met z'n tweeën, tafelvoetbal, arcadekasten, zitzakken);
+ * het bord "Voor jou" (envelop en oranje kaartjes voor wat op jou wacht) staat nu in Kwaliteit, bij de bewaking en de mand van Willem.
+ * Telefoon: kamer voor kamer met een vloeiende overgang (alleen transform), vegen volgt je vinger.
  */
 (function () {
   "use strict";
@@ -33,7 +36,7 @@
     { id: "kwaliteit", naam: "Kwaliteit", i: 2, j: 0 },
     { id: "klantcontact", naam: "Klantcontact", i: 0, j: 1 },
     { id: "koffie", naam: "Koffiekamer", i: 1, j: 1 },
-    { id: "jij", naam: "Jouw bureau", i: 2, j: 1 },
+    { id: "jij", naam: "Spelletjeskamer", i: 2, j: 1 },
     { id: "administratie", naam: "Administratie", i: 0, j: 2 },
     { id: "brein", naam: "Brein", i: 1, j: 2 },
     { id: "personeel", naam: "Personeel en inkoop", i: 2, j: 2 }
@@ -44,7 +47,7 @@
   var VB = (function () {
     // Links en rechts snijden we bij de buitenste kamerhoeken af (de punten van de vloer vallen net buiten beeld): groter beeld.
     var links = (b0(0) - (b0(2) + KAMER)) * T, rechts = (b0(2) + KAMER - b0(0)) * T;
-    var boven = ((VLOER.x0 + VLOER.y0) * T) / 2 - 3.1 * T, onder = ((VLOER.x1 + VLOER.y1) * T) / 2 + 0.9 * T, m = 0.5 * T;
+    var boven = ((VLOER.x0 + VLOER.y0) * T) / 2 - 3.1 * T, onder = ((VLOER.x1 + VLOER.y1) * T) / 2 + 0.8 * T, m = 0.5 * T;
     return { b: Math.round(rechts - links + 2 * m), h: Math.round(onder - boven), ox: Math.round(-links + m), oy: Math.round(-boven) };
   })();
   function P(x, y, z) { return [VB.ox + (x - y) * T, VB.oy + ((x + y) * T) / 2 - (z || 0) * T * HOOG]; }
@@ -99,27 +102,47 @@
     hier.forEach(function (t, n) { var bx = x + n * (b + tus); BUREAU[t.id] = { x: bx, y: k.y0 + 1.5, b: b, d: 0.85, stoel: [bx + b / 2, k.y0 + 1.5 + 1.45], schermen: 1 }; });
   });
   BUREAU.bram = { x: K.leiding.x0 + 1.7, y: K.leiding.y0 + 1.5, b: 2.6, d: 1, stoel: [K.leiding.x0 + 3, K.leiding.y0 + 3.15], schermen: 2 };
-  BUREAU.jij = { x: K.jij.x0 + 0.5, y: K.jij.y0 + 1.3, b: 1.7, d: 0.9, stoel: [K.jij.x0 + 1.35, K.jij.y0 + 2.75], schermen: 1 };
-  var BORD = { x0: K.jij.x0 + 2.7, x1: K.jij.x0 + 5.4, y: K.jij.y0 + 1.1 };
-  var kk = K.koffie, kw = K.kwaliteit;
-  // Vaste plekken (k = sleutel, h = houding). Wie klaar is of pauze heeft, gaat naar de koffiekamer.
-  function plekken(g, l) { return l.map(function (p, n) { return { g: g, k: g + n, p: [p[0], p[1]], h: p[2] }; }); }
+  var kk = K.koffie, kw = K.kwaliteit, sp = K.jij;
+  // Kwaliteit: het bord waar het werk "voor jou" op landt, de bewakingstafel en de mand van Willem.
+  var BORD = { x0: kw.x0 + 0.45, x1: kw.x0 + 3.45, y: kw.y0 + 1.0 };
+  var MAND = [kw.x0 + 3.3, kw.y0 + 5.5];
+  // Spelletjeskamer (was "Jouw bureau"): pingpongtafel, tafelvoetbal, arcadekasten en zitzakken.
+  var PINGPONG = { x: sp.x0 + 3.0, y: sp.y0 + 2.6, b: 2.4, d: 1.3 };
+  var VOETBAL = { x: sp.x0 + 2.0, y: sp.y0 + 4.3 };
+  var ZITZAK = [[sp.x0 + 4.35, sp.y0 + 4.95, "kd-zak1"], [sp.x0 + 5.3, sp.y0 + 4.45, "kd-zak2"], [sp.x0 + 5.25, sp.y0 + 5.5, "kd-zak3"]];
+  // Vaste plekken (k = sleutel, h = houding, kijk = waar je naar kijkt, ballon = wat je zegt). Wie klaar is of pauze heeft,
+  // gaat naar de koffiekamer of soms naar de Spelletjeskamer.
+  function plekken(g, l) { return l.map(function (p, n) { return { g: g, k: g + n, p: [p[0], p[1]], h: p[2], kijk: p[3], ballon: p[4] }; }); }
   var PLEK = {
-    bord: plekken("bord", [[K.jij.x0 + 2.9, K.jij.y0 + 4.3, "staat"], [K.jij.x0 + 5.1, K.jij.y0 + 4.3, "staat"], [K.jij.x0 + 4.0, K.jij.y0 + 5.4, "staat"]]),
+    bord: plekken("bord", [[BORD.x0 + 0.75, kw.y0 + 2.9, "staat", [BORD.x0 + 0.75, BORD.y]], [BORD.x0 + 2.0, kw.y0 + 2.9, "staat", [BORD.x0 + 2.0, BORD.y]], [BORD.x0 + 1.4, kw.y0 + 3.75, "staat", [BORD.x0 + 1.4, BORD.y]]]),
     jarvis: plekken("jarvis", [[K.leiding.x0 + 1.15, K.leiding.y0 + 3.55, "staat"], [K.leiding.x0 + 4.85, K.leiding.y0 + 3.55, "staat"], [K.leiding.x0 + 1.6, K.leiding.y0 + 4.85, "staat"]]),
     koffie: plekken("koffie", [
       [kk.x0 + 1.75, kk.y0 + 1.6, "zit"], [kk.x0 + 2.65, kk.y0 + 1.6, "zit"], [kk.x0 + 3.55, kk.y0 + 1.6, "staat"],
       [kk.x0 + 5.1, kk.y0 + 3.0, "zit"], [kk.x0 + 4.35, kk.y0 + 3.75, "staat"],
       [kk.x0 + 2.85, kk.y0 + 4.75, "zit"], [kk.x0 + 3.95, kk.y0 + 5.35, "staat"],
       [kk.x0 + 0.85, kk.y0 + 3.0, "rust"], [kk.x0 + 0.85, kk.y0 + 4.15, "rust"]
+    ]),
+    // De eerste twee zijn de pingpongplekken (altijd met z'n tweeën), dan tafelvoetbal en de zitzakken.
+    spel: plekken("spel", [
+      [PINGPONG.x - PINGPONG.b / 2 - 0.5, PINGPONG.y, "staat", [PINGPONG.x, PINGPONG.y], "Pingpong 🏓"],
+      [PINGPONG.x + PINGPONG.b / 2 + 0.5, PINGPONG.y, "staat", [PINGPONG.x, PINGPONG.y], "Pingpong 🏓"],
+      [VOETBAL.x - 0.85, VOETBAL.y, "staat", [VOETBAL.x, VOETBAL.y], "Tafelvoetbal ⚽"],
+      [VOETBAL.x + 0.85, VOETBAL.y, "staat", [VOETBAL.x, VOETBAL.y], "Tafelvoetbal ⚽"],
+      [ZITZAK[0][0], ZITZAK[0][1], "rust", [PINGPONG.x, PINGPONG.y], "Even bijkomen"],
+      [ZITZAK[1][0], ZITZAK[1][1], "rust", [PINGPONG.x, PINGPONG.y], "Even bijkomen"],
+      [ZITZAK[2][0], ZITZAK[2][1], "rust", [PINGPONG.x, PINGPONG.y], "Even bijkomen"]
     ])
   };
-  // Willem snuffelt rond: gangen, de serverkasten van Kwaliteit, de bar.
-  var RONDJE = [[kw.x0 + 4.45, kw.y0 + 5.55], [GANG_X[2], 3], [GANG_X[1], 10.2], [10.2, GANG_X[2]], [kk.x0 + 5.45, kk.y0 + 1.7], [17, GANG_X[2]],
-    [K.personeel.x0 + 3, K.personeel.y0 + 4.4], [K.brein.x0 + 4.6, K.brein.y1 - 0.7], [GANG_X[2], 16.5], [kw.x0 + 2.6, kw.y0 + 4.3], [3.2, GANG_X[1]]];
-  var WILLEM_STIL = [kw.x0 + 4.45, kw.y0 + 5.55];
+  var BORDTEKST = ["Stukken voor jou", "Op het bord voor jou", "Briefje voor jou", "Klaar voor jou"];
+  // Willem snuffelt rond: zijn mand, gangen, de serverkasten van Kwaliteit, de bar, de Spelletjeskamer.
+  var RONDJE = [MAND, [GANG_X[2], 3], [GANG_X[1], 10.2], [10.2, GANG_X[2]], [kk.x0 + 5.45, kk.y0 + 1.7], [17, GANG_X[2]],
+    [K.personeel.x0 + 3, K.personeel.y0 + 4.4], [K.brein.x0 + 4.6, K.brein.y1 - 0.7], [GANG_X[2], 16.5], [kw.x0 + 2.7, kw.y0 + 4.2], [3.2, GANG_X[1]], [sp.x0 + 3.0, sp.y0 + 4.3]];
+  var WILLEM_STIL = MAND;
 
   // ── Decor (één keer tekenen) ──
+  // Hoge dingen (arcadekasten, serverkasten) komen in een eigen svg tussen de mensen, met een diepte zoals de mensen
+  // (100 + (x + y) * 10): wie erachter loopt, verdwijnt er netjes achter in plaats van eroverheen te lopen.
+  var VOORGROND = [];
   function plant(x, y, groot) {
     // Kamerplant: pot met een waaier van spitse bladeren (geen bollen).
     var h = groot ? 0.55 : 0.42, b = P(x, y, h), uit = "";
@@ -185,7 +208,7 @@
   function rek(x, y) {
     var b = 0.75, d = 0.7, h = 1.6, s = "";
     blok(x, y, b, d, 0.15);
-    s += rond(x + b / 2, y + d / 2, 0, 0.6, 'class="kd-schaduw"') + doos(x, y, 0, b, d, h, ["kd-rek-top", "kd-rek-l", "kd-rek-r"]);
+    s += doos(x, y, 0, b, d, h, ["kd-rek-top", "kd-rek-l", "kd-rek-r"]);
     for (var r = 0; r < 6; r++) {
       var z = 0.22 + r * 0.22;
       s += '<polygon class="kd-rekla" points="' + pts([[x + 0.08, y + d + 0.005, z], [x + b - 0.08, y + d + 0.005, z], [x + b - 0.08, y + d + 0.005, z + 0.14], [x + 0.08, y + d + 0.005, z + 0.14]]) + '"/>';
@@ -194,7 +217,9 @@
         s += '<circle class="' + kl + '" style="animation-delay:' + ((r * 3 + i) * 0.37 % 1.6).toFixed(2) + 's" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.2"/>';
       }
     }
-    return s;
+    // De kast zelf staat in de voorgrond (diepte zoals de mensen); de schaduw blijft op de vloer.
+    VOORGROND.push({ z: x + b / 2 + y + d / 2, svg: s });
+    return rond(x + b / 2, y + d / 2, 0, 0.6, 'class="kd-schaduw"');
   }
   // Glazen tussenwand met een lage rand en stijlen; de deuropening blijft vrij.
   function glaswand(x, y, lang, langs) {
@@ -225,7 +250,7 @@
   }
   // Bij het dressoir in elke werkkamer kun je even iets pakken; in Verkoop en Administratie staat er een printer op.
   var DRESSOIR = {};
-  ["klantcontact", "verkoop", "administratie", "kwaliteit", "personeel"].forEach(function (id) { var k = K[id]; DRESSOIR[id] = { p: [k.x0 + 1.1, k.y0 + 4.6], printer: id === "verkoop" || id === "administratie" }; });
+  ["klantcontact", "verkoop", "administratie", "personeel"].forEach(function (id) { var k = K[id]; DRESSOIR[id] = { p: [k.x0 + 1.1, k.y0 + 4.6], printer: id === "verkoop" || id === "administratie" }; });
 
   function koffiekamer(k) {
     var x = k.x0, y = k.y0, s = "";
@@ -260,6 +285,127 @@
     return s;
   }
 
+  // Het bord waar het werk "voor jou" op landt (in Kwaliteit): kopje "Voor jou", oranje kaartjes voor wat wacht.
+  function bordSvg() {
+    var s = rond((BORD.x0 + BORD.x1) / 2, BORD.y + 1.6, 0, 2, 'fill="url(#kd-bordpoel)" class="kd-bordpoel" data-kd-bordpoel');
+    blok(BORD.x0 + 0.2, BORD.y - 0.1, BORD.x1 - BORD.x0 - 0.4, 0.2, 0.15);
+    s += rond((BORD.x0 + BORD.x1) / 2, BORD.y, 0, 1.2, 'class="kd-schaduw kd-schaduw--zacht"');
+    s += doos(BORD.x0 + 0.25, BORD.y - 0.05, 0, 0.1, 0.1, 0.5) + doos(BORD.x1 - 0.35, BORD.y - 0.05, 0, 0.1, 0.1, 0.5);
+    s += '<polygon class="kd-bord" data-kd-bord points="' + pts([[BORD.x0, BORD.y, 0.45], [BORD.x1, BORD.y, 0.45], [BORD.x1, BORD.y, 1.75], [BORD.x0, BORD.y, 1.75]]) + '"/>';
+    s += '<polygon class="kd-bordband" points="' + pts([[BORD.x0 + 0.06, BORD.y + 0.004, 1.24], [BORD.x1 - 0.06, BORD.y + 0.004, 1.24], [BORD.x1 - 0.06, BORD.y + 0.004, 1.7], [BORD.x0 + 0.06, BORD.y + 0.004, 1.7]]) + '"/>';
+    var stip = P(BORD.x0 + 0.26, BORD.y + 0.005, 1.47), tekst = P(BORD.x0 + 0.46, BORD.y + 0.005, 1.31);
+    s += '<circle class="kd-bordstip" cx="' + stip[0].toFixed(1) + '" cy="' + stip[1].toFixed(1) + '" r="3.6"/>';
+    // Tekst op het vlak van het bord: x langs de wereld-x, omlaag langs de hoogte.
+    s += '<text class="kd-bordkop" transform="matrix(1,0.5,0,' + HOOG + "," + tekst[0].toFixed(1) + "," + tekst[1].toFixed(1) + ')">Voor jou</text>';
+    return s + '<g data-kd-bordkaarten></g>';
+  }
+  // Kwaliteit: het bord "Voor jou", de bewakingstafel met drie schermen, serverkasten, de mand van Willem en een zitje.
+  function kwaliteitSvg(k) {
+    var x = k.x0, y = k.y0, s = "";
+    s += rond(x + 4.7, y + 1.9, 0, 1.3, 'fill="url(#kd-groen)" class="kd-rekgloed"');
+    s += rond(x + 4.45, y + 4.7, 0, 1.6, 'fill="url(#kd-groen)" class="kd-rekgloed"');
+    s += bordSvg();
+    // Bewakingstafel: drie schermen met de grafieken van Willem (stil beeld, geen animatie).
+    blok(x + 3.75, y + 0.95, 1.9, 0.75, 0.16);
+    s += rond(x + 4.7, y + 1.32, 0, 1.15, 'class="kd-schaduw kd-schaduw--zacht"');
+    s += doos(x + 3.82, y + 1.0, 0, 0.07, 0.65, 0.66) + doos(x + 5.51, y + 1.0, 0, 0.07, 0.65, 0.66);
+    s += doos(x + 3.75, y + 0.95, 0.66, 1.9, 0.75, 0.06, ["kd-blad-top", "kd-blad-l", "kd-blad-r"]);
+    s += vlak(x + 4.37, y + 1.38, 0.725, 0.66, 0.2, "kd-toets");
+    s += doos(x + 5.28, y + 1.42, 0.72, 0.12, 0.12, 0.13, ["kd-mok-top", "kd-mok-l", "kd-mok-r"]);
+    [0, 1, 2].forEach(function (i) {
+      var sx = x + 4.07 + i * 0.63, vy = y + 1.066, z0 = 0.92, z1 = 1.28;
+      s += doos(sx - 0.04, y + 1.08, 0.72, 0.08, 0.05, 0.2);
+      s += doos(sx - 0.3, y + 1.02, 0.88, 0.6, 0.04, 0.44);
+      s += '<polygon class="kd-bew" points="' + pts([[sx - 0.27, vy, z0], [sx + 0.27, vy, z0], [sx + 0.27, vy, z1], [sx - 0.27, vy, z1]]) + '"/>';
+      if (i === 1) {
+        [0.12, 0.2, 0.15, 0.26, 0.22].forEach(function (h, n) { var bx = sx - 0.21 + n * 0.09; s += '<polygon class="kd-bewbalk" points="' + pts([[bx, vy + 0.001, z0 + 0.04], [bx + 0.055, vy + 0.001, z0 + 0.04], [bx + 0.055, vy + 0.001, z0 + 0.04 + h], [bx, vy + 0.001, z0 + 0.04 + h]]) + '"/>'; });
+      } else {
+        var lijn = (i === 0 ? [0.06, 0.13, 0.09, 0.19, 0.15, 0.24, 0.21] : [0.2, 0.17, 0.22, 0.12, 0.16, 0.1, 0.14]).map(function (h, n) { return [sx - 0.23 + n * 0.077, vy + 0.001, z0 + 0.04 + h]; });
+        s += '<polyline class="kd-bewlijn" points="' + pts(lijn) + '"/>';
+        var c = P(sx + 0.2, vy + 0.001, z1 - 0.06); s += '<circle class="kd-bewstip" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="1.8"/>';
+      }
+    });
+    blok(x + 4.43, y + 2.08, 0.54, 0.54, 0.08);
+    s += stoel(x + 4.7, y + 2.35);
+    s += plant(x + 5.45, y + 3.15, true);
+    // Zitje: twee fauteuils en een bijzettafel.
+    function fauteuil(fx) {
+      var fy = y + 4.8, f = ["kd-bank-top", "kd-bank-l", "kd-bank-r"], kus = ["kd-kussen-top", "kd-kussen-l", "kd-kussen-r"];
+      blok(fx - 0.33, fy, 0.66, 0.62, 0.1);
+      return rond(fx, fy + 0.31, 0, 0.45, 'class="kd-schaduw kd-schaduw--zacht"') + doos(fx - 0.31, fy + 0.02, 0.28, 0.62, 0.16, 0.42, f) +
+        doos(fx - 0.33, fy + 0.06, 0, 0.11, 0.56, 0.46, f) + doos(fx - 0.22, fy + 0.06, 0, 0.44, 0.54, 0.28, f) +
+        doos(fx - 0.2, fy + 0.18, 0.28, 0.4, 0.4, 0.07, kus) + doos(fx + 0.22, fy + 0.06, 0, 0.11, 0.56, 0.46, f);
+    }
+    s += fauteuil(x + 1.0);
+    var tx = x + 1.62, ty = y + 5.55;
+    blok(tx - 0.24, ty - 0.24, 0.48, 0.48, 0.06);
+    s += rond(tx, ty, 0, 0.3, 'class="kd-schaduw"') + rond(tx, ty, 0.02, 0.14, 'class="kd-tafelvoet"') + doos(tx - 0.03, ty - 0.03, 0, 0.06, 0.06, 0.5) + rond(tx, ty, 0.5, 0.24, 'class="kd-tafelblad"');
+    s += doos(tx - 0.06, ty - 0.08, 0.5, 0.11, 0.11, 0.13, ["kd-mok-top", "kd-mok-l", "kd-mok-r"]);
+    s += fauteuil(x + 2.25);
+    s += rek(x + 3.6, y + 4.2) + rek(x + 4.45, y + 4.2);
+    // De mand van Willem, met kussen.
+    blok(MAND[0] - 0.45, MAND[1] - 0.4, 0.9, 0.8, 0.02);
+    s += rond(MAND[0], MAND[1], 0, 0.52, 'class="kd-schaduw"') + rond(MAND[0], MAND[1], 0, 0.44, 'class="kd-mand-r"') + rond(MAND[0], MAND[1], 0.14, 0.44, 'class="kd-mand"') + rond(MAND[0], MAND[1], 0.12, 0.31, 'class="kd-mandkussen"');
+    return s;
+  }
+  // Spelletjeskamer: pingpongtafel, tafelvoetbal, twee arcadekasten en zitzakken (van achter naar voren getekend).
+  function spelletjeskamer(k) {
+    var x = k.x0, y = k.y0, s = "", PP = PINGPONG, V = VOETBAL;
+    s += kleed(x + 0.6, y + 1.2, 4.8, 2.8);
+    s += rond(PP.x, PP.y, 0, 1.9, 'fill="url(#kd-ijsgloed)" class="kd-ppgloed"');
+    var kast = "";
+    [x + 0.35, x + 1.2].forEach(function (ax, i) {
+      var warm = i === 1, fy = y + 0.825, s = "";
+      blok(ax, y + 0.2, 0.72, 0.62, 0.12);
+      kast += rond(ax + 0.36, y + 1.3, 0, 0.9, 'fill="url(#' + (warm ? "kd-warm" : "kd-ijsgloed") + ')" class="kd-ppgloed"');
+      kast += rond(ax + 0.36, y + 0.5, 0, 0.55, 'class="kd-schaduw"');
+      s += doos(ax, y + 0.2, 0, 0.72, 0.62, 1.75, warm ? ["kd-arc2-top", "kd-arc2-l", "kd-arc2-r"] : ["kd-arc1-top", "kd-arc1-l", "kd-arc1-r"]);
+      s += '<polygon class="kd-arcmarq' + (warm ? " kd-arcmarq--warm" : "") + '" points="' + pts([[ax + 0.06, fy, 1.52], [ax + 0.66, fy, 1.52], [ax + 0.66, fy, 1.66], [ax + 0.06, fy, 1.66]]) + '"/>';
+      s += '<polygon fill="url(#' + (warm ? "kd-arcwarm" : "kd-arcijs") + ')" class="kd-arcscherm" points="' + pts([[ax + 0.1, fy, 1.0], [ax + 0.62, fy, 1.0], [ax + 0.62, fy, 1.42], [ax + 0.1, fy, 1.42]]) + '"/>';
+      // Een paar blokjes van het spel op het scherm.
+      [[0.2, 1.08, 0.06], [0.34, 1.2, 0.05], [0.47, 1.12, 0.07], [0.28, 1.3, 0.04]].forEach(function (b) { s += '<polygon class="kd-arcpix" points="' + pts([[ax + b[0], fy + 0.001, b[1]], [ax + b[0] + b[2], fy + 0.001, b[1]], [ax + b[0] + b[2], fy + 0.001, b[1] + b[2]], [ax + b[0], fy + 0.001, b[1] + b[2]]]) + '"/>'; });
+      s += doos(ax + 0.04, fy, 0.86, 0.64, 0.18, 0.08);
+      [[0.2, "kd-knopje"], [0.36, "kd-knopje kd-knopje--groen"], [0.5, "kd-knopje"]].forEach(function (b) { var c = P(ax + b[0], fy + 0.09, 0.95); s += '<circle class="' + b[1] + '" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="2.1"/>'; });
+      // De kasten staan tegen de gang: wie daar loopt, moet áchter de kast langs (anders lijkt hij erover te lopen).
+      VOORGROND.push({ z: ax + 0.36 + y + 0.51, svg: s });
+    });
+    s += kast;
+    s += plant(k.x1 - 0.5, y + 0.6, true);
+    // Pingpongtafel met net.
+    blok(PP.x - PP.b / 2, PP.y - PP.d / 2, PP.b, PP.d, 0.12);
+    s += rond(PP.x, PP.y, 0, 1.45, 'class="kd-schaduw kd-schaduw--zacht"');
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (h) { s += doos(PP.x + h[0] * (PP.b / 2 - 0.25) - 0.03, PP.y + h[1] * (PP.d / 2 - 0.18) - 0.03, 0, 0.06, 0.06, 0.7); });
+    s += doos(PP.x - PP.b / 2, PP.y - PP.d / 2, 0.7, PP.b, PP.d, 0.045, ["kd-pp-top", "kd-pp-l", "kd-pp-r"]);
+    var zt = 0.746, ix = PP.x - PP.b / 2 + 0.04, ax2 = PP.x + PP.b / 2 - 0.04, iy = PP.y - PP.d / 2 + 0.04, ay = PP.y + PP.d / 2 - 0.04;
+    s += '<polygon class="kd-pplijn" points="' + pts([[ix, iy, zt], [ax2, iy, zt], [ax2, ay, zt], [ix, ay, zt]]) + '"/>';
+    s += '<polyline class="kd-pplijn" points="' + pts([[ix, PP.y, zt], [ax2, PP.y, zt]]) + '"/>';
+    s += '<polygon class="kd-net" points="' + pts([[PP.x, PP.y - PP.d / 2 - 0.06, 0.745], [PP.x, PP.y + PP.d / 2 + 0.06, 0.745], [PP.x, PP.y + PP.d / 2 + 0.06, 0.9], [PP.x, PP.y - PP.d / 2 - 0.06, 0.9]]) + '"/>';
+    s += '<polyline class="kd-netrand" points="' + pts([[PP.x, PP.y - PP.d / 2 - 0.06, 0.9], [PP.x, PP.y + PP.d / 2 + 0.06, 0.9]]) + '"/>';
+    // Tafelvoetbal: de stangen lopen van links naar rechts, de spelers staan aan de korte kanten (niet onder een kamernaam).
+    blok(V.x - 0.38, V.y - 0.62, 0.76, 1.24, 0.08);
+    s += rond(V.x, V.y, 0, 0.85, 'class="kd-schaduw kd-schaduw--zacht"');
+    [[-0.32, -0.55], [0.26, -0.55], [-0.32, 0.49], [0.26, 0.49]].forEach(function (h) { s += doos(V.x + h[0], V.y + h[1], 0, 0.07, 0.07, 0.5, ["kd-vb-top", "kd-vb-l", "kd-vb-r"]); });
+    s += doos(V.x - 0.38, V.y - 0.62, 0.5, 0.76, 1.24, 0.32, ["kd-vb-top", "kd-vb-l", "kd-vb-r"]);
+    s += vlak(V.x - 0.31, V.y - 0.55, 0.821, 0.62, 1.1, "kd-veld");
+    s += '<polyline class="kd-veldlijn" points="' + pts([[V.x - 0.31, V.y, 0.822], [V.x + 0.31, V.y, 0.822]]) + '"/>';
+    [-0.4, -0.13, 0.13, 0.4].forEach(function (dy, i) {
+      s += doos(V.x - 0.66, V.y + dy - 0.03, 0.86, 0.08, 0.06, 0.08, ["kd-greep", "kd-greep", "kd-greep"]);
+      s += '<polyline class="kd-stang" points="' + pts([[V.x - 0.6, V.y + dy, 0.9], [V.x + 0.6, V.y + dy, 0.9]]) + '"/>';
+      [-0.18, 0.18].forEach(function (dx) { s += doos(V.x + dx - 0.03, V.y + dy - 0.025, 0.8, 0.06, 0.05, 0.13, i % 2 ? ["kd-vbrood-top", "kd-vbrood-l", "kd-vbrood-r"] : ["kd-vbblauw-top", "kd-vbblauw-l", "kd-vbblauw-r"]); });
+      s += doos(V.x + 0.58, V.y + dy - 0.03, 0.86, 0.08, 0.06, 0.08, ["kd-greep", "kd-greep", "kd-greep"]);
+    });
+    // Zitzakken.
+    ZITZAK.forEach(function (z) {
+      blok(z[0] - 0.35, z[1] - 0.35, 0.7, 0.7, 0.02);
+      var a = P(z[0], z[1], 0.15), b = P(z[0] - 0.1, z[1] - 0.12, 0.34);
+      s += rond(z[0], z[1], 0, 0.48, 'class="kd-schaduw"');
+      s += '<ellipse class="' + z[2] + '" cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" rx="' + (0.4 * Math.SQRT2 * T * 0.92).toFixed(1) + '" ry="' + (0.33 * T).toFixed(1) + '"/>';
+      s += '<ellipse class="' + z[2] + 'b" cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" rx="' + (0.27 * Math.SQRT2 * T * 0.9).toFixed(1) + '" ry="' + (0.2 * T).toFixed(1) + '"/>';
+      s += '<ellipse class="kd-zakglans" cx="' + (b[0] - 0.12 * T).toFixed(1) + '" cy="' + (b[1] - 0.06 * T).toFixed(1) + '" rx="' + (0.1 * T).toFixed(1) + '" ry="' + (0.045 * T).toFixed(1) + '"/>';
+    });
+    return s;
+  }
+
   function decor() {
     var v = VLOER, s = "";
     s += '<defs><radialGradient id="kd-gloed"><stop offset="0" stop-color="#8B7CFF" stop-opacity=".5"/><stop offset=".55" stop-color="#8B7CFF" stop-opacity=".14"/><stop offset="1" stop-color="#8B7CFF" stop-opacity="0"/></radialGradient>' +
@@ -267,6 +413,9 @@
       '<radialGradient id="kd-warm"><stop offset="0" stop-color="#F6C27A" stop-opacity=".5"/><stop offset=".5" stop-color="#F2B36B" stop-opacity=".18"/><stop offset="1" stop-color="#F2B36B" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="kd-bordpoel"><stop offset="0" stop-color="#F2B36B" stop-opacity=".32"/><stop offset="1" stop-color="#F2B36B" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="kd-groen"><stop offset="0" stop-color="#4ADE80" stop-opacity=".28"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="kd-ijsgloed"><stop offset="0" stop-color="#7DD3FC" stop-opacity=".3"/><stop offset="1" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="kd-arcijs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#3B4FD8"/></linearGradient>' +
+      '<linearGradient id="kd-arcwarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C27A"/><stop offset="1" stop-color="#B4532A"/></linearGradient>' +
       '<linearGradient id="kd-schermaan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFC9FF"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient>' +
       '<linearGradient id="kd-raam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC" stop-opacity=".9"/><stop offset="1" stop-color="#7DD3FC" stop-opacity=".12"/></linearGradient></defs>';
     s += doos(v.x0, v.y0, -0.45, v.x1 - v.x0, v.y1 - v.y0, 0.45, ["kd-vloer-top", "kd-vloer-l", "kd-vloer-r"]);
@@ -291,18 +440,11 @@
       }
       if (["verkoop", "kwaliteit", "klantcontact", "administratie", "personeel"].indexOf(k.id) >= 0) {
         s += kleed(k.x0 + 0.3, k.y0 + 1.1, KAMER - 0.6, 2.55);
-        s += dressoir(k.x0 + 0.15, k.y0 + 3.75, 0.5, 1.7, k.id === "verkoop" || k.id === "administratie");
-        Object.keys(BUREAU).forEach(function (id) { var b = BUREAU[id]; if (id !== "bram" && id !== "jij" && b.x >= k.x0 && b.x < k.x1 && b.y >= k.y0 && b.y < k.y1) s += bureauSvg(id); });
-        if (k.id === "kwaliteit") s += rond(k.x0 + 4.45, k.y0 + 4.7, 0, 1.6, 'fill="url(#kd-groen)" class="kd-rekgloed"') + rek(k.x0 + 3.6, k.y0 + 4.2) + rek(k.x0 + 4.45, k.y0 + 4.2);
+        if (k.id === "kwaliteit") s += kwaliteitSvg(k);
+        else s += dressoir(k.x0 + 0.15, k.y0 + 3.75, 0.5, 1.7, k.id === "verkoop" || k.id === "administratie");
+        Object.keys(BUREAU).forEach(function (id) { var b = BUREAU[id]; if (id !== "bram" && b.x >= k.x0 && b.x < k.x1 && b.y >= k.y0 && b.y < k.y1) s += bureauSvg(id); });
       }
-      if (k.id === "jij") {
-        s += kleed(k.x0 + 0.3, k.y0 + 0.9, 2.2, 2.6);
-        s += bureauSvg("jij");
-        s += rond((BORD.x0 + BORD.x1) / 2, BORD.y + 1.6, 0, 2, 'fill="url(#kd-bordpoel)" class="kd-bordpoel" data-kd-bordpoel');
-        blok(BORD.x0 + 0.2, BORD.y - 0.1, BORD.x1 - BORD.x0 - 0.4, 0.2, 0.15);
-        s += doos(BORD.x0 + 0.25, BORD.y - 0.05, 0, 0.1, 0.1, 0.5) + doos(BORD.x1 - 0.35, BORD.y - 0.05, 0, 0.1, 0.1, 0.5);
-        s += '<polygon class="kd-bord" data-kd-bord points="' + pts([[BORD.x0, BORD.y, 0.45], [BORD.x1, BORD.y, 0.45], [BORD.x1, BORD.y, 1.75], [BORD.x0, BORD.y, 1.75]]) + '"/><g data-kd-bordkaarten></g>';
-      }
+      if (k.id === "jij") s += spelletjeskamer(k);
       if (k.id === "koffie") s += koffiekamer(k);
       if (k.id === "brein") {
         s += kast(k.x0 + 0.15, k.y0 + 0.3, 0.6, 4.9, "y", 1.95, 4) + kast(k.x0 + 1.0, k.y0 + 0.15, 4.85, 0.6, "x", 1.95, 4);
@@ -320,7 +462,7 @@
   function stralen() {
     var s = '<defs><linearGradient id="kd-straal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECEAFF" stop-opacity="0"/><stop offset=".4" stop-color="#ECEAFF" stop-opacity=".075"/><stop offset="1" stop-color="#ECEAFF" stop-opacity=".13"/></linearGradient>' +
       '<radialGradient id="kd-straalpoel"><stop offset="0" stop-color="#ECEAFF" stop-opacity=".13"/><stop offset="1" stop-color="#ECEAFF" stop-opacity="0"/></radialGradient></defs>';
-    [["leiding", 3, 3.2], ["verkoop", 2.4, 2.6], ["verkoop", 4.6, 3.4], ["kwaliteit", 3, 2.8], ["klantcontact", 3.6, 2.6], ["koffie", 3.0, 2.4], ["koffie", 4.4, 4.4], ["jij", 2.2, 2.8], ["administratie", 2.6, 3.0], ["brein", 3.4, 3.4], ["personeel", 3, 2.8]].forEach(function (r, n) {
+    [["leiding", 3, 3.2], ["verkoop", 2.4, 2.6], ["verkoop", 4.6, 3.4], ["kwaliteit", 3, 2.8], ["klantcontact", 3.6, 2.6], ["koffie", 3.0, 2.4], ["koffie", 4.4, 4.4], ["jij", 3.0, 2.6], ["administratie", 2.6, 3.0], ["brein", 3.4, 3.4], ["personeel", 3, 2.8]].forEach(function (r, n) {
       var k = K[r[0]], x = k.x0 + r[1], y = k.y0 + r[2], vl = P(x, y, 0), sch = (n % 3 - 1) * 0.35 * T, top = Math.max(0, vl[1] - 9 * T);
       var bt = 0.28 * T, bo = (0.95 + (n % 2) * 0.25) * T;
       s += '<polygon class="kd-straal" points="' + (vl[0] + sch - bt).toFixed(1) + "," + top.toFixed(1) + " " + (vl[0] + sch + bt).toFixed(1) + "," + top.toFixed(1) + " " + (vl[0] + bo).toFixed(1) + "," + vl[1].toFixed(1) + " " + (vl[0] - bo).toFixed(1) + "," + vl[1].toFixed(1) + '"/>';
@@ -340,29 +482,37 @@
     '<svg class="kd-stralen" viewBox="0 0 ' + VB.b + " " + VB.h + '" aria-hidden="true" focusable="false">' + stralen() + "</svg>" +
     '<div class="kd-laag" data-kd-laag></div>';
   var laag = podium.querySelector("[data-kd-laag]");
+  VOORGROND.forEach(function (v) {
+    var d = document.createElement("div");
+    d.className = "kd-voorgrond"; d.style.zIndex = 100 + Math.round(v.z * 10);
+    d.innerHTML = '<svg viewBox="0 0 ' + VB.b + " " + VB.h + '" aria-hidden="true" focusable="false">' + v.svg + "</svg>";
+    laag.appendChild(d);
+  });
   function label(tekst, x, y, z, extra) { var q = P(x, y, z); var e = document.createElement("span"); e.className = "kd-label" + (extra ? " " + extra : ""); e.style.left = ((q[0] / VB.b) * 100).toFixed(2) + "%"; e.style.top = ((q[1] / VB.h) * 100).toFixed(2) + "%"; e.innerHTML = tekst; laag.appendChild(e); return e; }
   var kamerLabels = {};
-  KAMERS.forEach(function (k) { if (k.naam) kamerLabels[k.id] = label(k.naam, k.x0 + 0.1, k.y0 + 0.1, k.links || k.rechts ? 2.75 : k.id === "brein" ? 2.2 : k.id === "koffie" ? 1.9 : 1.05); });
-  var bordLabel = label('Wacht op jou <b data-kd-teller>2</b>', (BORD.x0 + BORD.x1) / 2, BORD.y, 2.2, "kd-bordlabel");
-  var tellerEl = bordLabel.querySelector("[data-kd-teller]");
+  // "Personeel en inkoop" staat op het brede scherm iets naar links (css), vrij van de tafelvoetbaltafel erboven.
+  KAMERS.forEach(function (k) { if (k.naam) kamerLabels[k.id] = label(k.naam, k.x0 + 0.1, k.y0 + 0.1, k.links || k.rechts ? 2.75 : k.id === "brein" ? 2.2 : k.id === "jij" ? 2.15 : k.id === "koffie" ? 1.9 : 1.05, k.id === "personeel" ? "kd-label--pi" : ""); });
 
-  var LIJF = '<svg class="kd-lijf" viewBox="0 0 40 36" aria-hidden="true" focusable="false"><rect class="kd-been" x="13" y="22" width="6" height="13" rx="3"/><rect class="kd-been" x="21" y="22" width="6" height="13" rx="3"/><g class="kd-romp"><rect class="kd-arm" x="4" y="5" width="6" height="16" rx="3"/><rect class="kd-arm" x="30" y="5" width="6" height="16" rx="3"/><path class="kd-torso" d="M8 24V10Q8 2 20 2Q32 2 32 10V24Q32 26 30 26H10Q8 26 8 24Z"/><path d="M14 3.5Q20 9 26 3.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round"/></g></svg>';
+  // Benen en armen zijn gewone html-blokjes (geen svg): die laten bewegen kost de browser geen layout per beeld.
+  var LIJF = '<span class="kd-lijf" aria-hidden="true"><i class="kd-been"></i><i class="kd-been kd-been--r"></i><span class="kd-romp"><i class="kd-arm"></i><i class="kd-arm kd-arm--r"></i>' +
+    '<svg viewBox="0 0 40 36" focusable="false"><path class="kd-torso" d="M8 24V10Q8 2 20 2Q32 2 32 10V24Q32 26 30 26H10Q8 26 8 24Z"/><path d="M14 3.5Q20 9 26 3.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>';
   // Waakhond Willem is een hond: een kleine hond op vier poten met een kwispelende staart (geen mensfiguur).
-  var HOND = '<svg class="kd-hond" viewBox="0 0 64 44" aria-hidden="true" focusable="false">' +
-    '<g class="kd-staart"><path d="M13 19 Q4 14 6 5" fill="none" stroke="#C08A5B" stroke-width="4.5" stroke-linecap="round"/></g>' +
-    '<rect class="kd-poot kd-poot--a" x="16" y="25" width="5.5" height="15" rx="2.75"/><rect class="kd-poot kd-poot--b" x="22" y="25" width="5.5" height="15" rx="2.75"/>' +
-    '<rect class="kd-poot kd-poot--b" x="38" y="25" width="5.5" height="15" rx="2.75"/><rect class="kd-poot kd-poot--a" x="44" y="25" width="5.5" height="15" rx="2.75"/>' +
+  // Staart en poten zijn html (kwispelen en draven zonder layout); lijf en kop zijn één svg.
+  var HOND = '<span class="kd-hond" aria-hidden="true">' +
+    '<span class="kd-staart"><svg viewBox="1.5 2.5 14 19" focusable="false"><path d="M13 19 Q4 14 6 5" fill="none" stroke="#C08A5B" stroke-width="4.5" stroke-linecap="round"/></svg></span>' +
+    '<i class="kd-poot kd-poot--a" style="left:25%"></i><i class="kd-poot kd-poot--b" style="left:34.4%"></i><i class="kd-poot kd-poot--b" style="left:59.4%"></i><i class="kd-poot kd-poot--a" style="left:68.8%"></i>' +
+    '<svg class="kd-hondsvg" viewBox="0 0 64 44" focusable="false">' +
     '<ellipse class="kd-hondlijf" cx="31" cy="22" rx="19" ry="10"/><path d="M20 15 Q31 9 43 15" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linecap="round"/>' +
     '<rect x="44" y="12" width="9" height="3.4" rx="1.7" fill="#8B7CFF"/>' +
     '<g class="kd-hondkop"><ellipse cx="53" cy="10" rx="9" ry="8" fill="#D39A68"/><ellipse cx="60" cy="13" rx="5" ry="3.8" fill="#E8C29C"/><circle cx="63.5" cy="12" r="1.9" fill="#1c1d2b"/>' +
-    '<circle cx="55" cy="8" r="1.5" fill="#1c1d2b"/><path d="M47 3 Q43 9 46 15 Q50 12 49.5 4 Z" fill="#8F5F3A"/></g></svg>';
+    '<circle cx="55" cy="8" r="1.5" fill="#1c1d2b"/><path d="M47 3 Q43 9 46 15 Q50 12 49.5 4 Z" fill="#8F5F3A"/></g></svg></span>';
   var el = {};
   function zaad(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997; return h / 997; }
   team.forEach(function (t) {
     var fig = document.createElement("div");
     fig.className = "kd-anker";
     if (t.id === "willem") fig.innerHTML = '<span class="kd-pop kd-pop--hond" style="--rol:' + t.kleur + '"><span class="kd-voet"></span><span class="kd-gang">' + HOND + '</span><span class="kd-letop">1</span></span>';
-    else fig.innerHTML = '<span class="kd-pop" style="--rol:' + t.kleur + '"><span class="kd-voet"></span><span class="kd-gang">' + LIJF + '<span class="kd-hoofd" style="background-image:url(img/team/' + t.slug + '-128.webp)"></span></span><span class="kd-letop">1</span></span>';
+    else fig.innerHTML = '<span class="kd-pop" style="--rol:' + t.kleur + '"><span class="kd-voet"></span><span class="kd-gang">' + LIJF + '<span class="kd-batje"></span><span class="kd-hoofd" style="background-image:url(img/team/' + t.slug + '-128.webp)"></span></span><span class="kd-letop">1</span></span>';
     var kaart = document.createElement("div");
     kaart.className = "kd-anker kd-kaartje";
     kaart.innerHTML = '<span class="kd-naam">' + t.naam + "</span>";
@@ -497,6 +647,8 @@
     klasse(e, "gaat");
     e.kaart.classList.add("is-weg");
     e.bal.classList.remove("is-zicht");
+    if (e.hond) labelDruk();
+    zetTeller();
     wek();
   }
   function stap(e, dt) {
@@ -524,7 +676,7 @@
   }
   function tik(nu) {
     raf = 0;
-    if (!aan) return;
+    if (!aan || lopenStil) return;
     var dt = Math.min(0.05, Math.max(0, (nu - vorige) / 1000)); vorige = nu;
     klok += dt;
     team.forEach(function (t) { var e = el[t.id]; if (e.loop) stap(e, dt); });
@@ -532,7 +684,7 @@
     boodschappenTik();
     raf = requestAnimationFrame(tik);
   }
-  function wek() { if (!raf && aan && !reduce) { vorige = performance.now(); raf = requestAnimationFrame(tik); } }
+  function wek() { if (!raf && aan && !reduce && !lopenStil) { vorige = performance.now(); raf = requestAnimationFrame(tik); } }
 
   // Willem: draaft zijn ronde van plek naar plek, blijft staan om te snuffelen of even te zitten, en gaat weer verder.
   var willem = { rust: 0, vorige: 0 };
@@ -544,10 +696,12 @@
     var n; do { n = Math.floor(Math.random() * RONDJE.length); } while (n === willem.vorige);
     willem.vorige = n;
     loopNaar(e, RONDJE[n], function () {
-      var r = Math.random(), wat = r < 0.45 ? "snuffelt" : r < 0.7 ? "zit-hond" : "";
+      // In zijn mand gaat hij altijd even liggen.
+      var r = Math.random(), wat = n === 0 ? "zit-hond" : r < 0.45 ? "snuffelt" : r < 0.7 ? "zit-hond" : "";
       rustPose(e); klasse(e, wat);
       e.bal.style.transform = naar(e.p);
-      willem.rust = wat === "zit-hond" ? 2.6 : wat === "snuffelt" ? 1.8 : 0.9;
+      labelDruk(); zetTeller();
+      willem.rust = n === 0 ? 4.5 : wat === "zit-hond" ? 2.6 : wat === "snuffelt" ? 1.8 : 0.9;
       laterOntwarren();
     });
   }
@@ -568,50 +722,98 @@
   function isThuis(e) { return !e.loop && !e.taak; }
   function huisKlasse(t) { var e = el[t.id]; if (isThuis(e)) klasse(e, thuisHouding(t), t.staat === "wacht" ? " is-wacht" : ""); }
 
+  // Schermen en lampen per bureau (één keer opgezocht) en de gloed per kamer; alleen wat verandert wordt aangepast.
+  var lichtEls = {}, gloedEls = null, gloedNu = {};
   function lichten() {
     var gloed = {};
     team.forEach(function (t) {
       if (!BUREAU[t.id]) return;
       var e = el[t.id], licht = t.staat === "bezig" && isThuis(e) && t.staat !== "pauze";
-      podium.querySelectorAll('[data-kd-scherm="' + t.id + '"],[data-kd-halo="' + t.id + '"],[data-kd-poel="' + t.id + '"],[data-kd-regel="' + t.id + '"],[data-kd-lamp="' + t.id + '"]').forEach(function (n) { n.classList.toggle("is-aan", licht); });
+      if (e.licht !== licht) {
+        e.licht = licht;
+        (lichtEls[t.id] = lichtEls[t.id] || podium.querySelectorAll('[data-kd-scherm="' + t.id + '"],[data-kd-halo="' + t.id + '"],[data-kd-poel="' + t.id + '"],[data-kd-regel="' + t.id + '"],[data-kd-lamp="' + t.id + '"]')).forEach(function (n) { n.classList.toggle("is-aan", licht); });
+      }
       if (licht) gloed[t.kamer] = true;
     });
-    Object.keys(kamerLabels).forEach(function (id) { kamerLabels[id].classList.toggle("is-druk", !!gloed[id]); });
-    podium.querySelectorAll("[data-kd-gloed]").forEach(function (n) { n.classList.toggle("is-druk", !!gloed[n.getAttribute("data-kd-gloed")]); });
+    gloedNu = gloed;
+    (gloedEls = gloedEls || podium.querySelectorAll("[data-kd-gloed]")).forEach(function (n) { n.classList.toggle("is-druk", !!gloed[n.getAttribute("data-kd-gloed")]); });
+    labelDruk();
+  }
+  // Stipje bij de kamernaam: er wordt gewerkt, Willem is in Kwaliteit, of er wordt gespeeld in de Spelletjeskamer.
+  function willemThuis() { var w = el.willem; return !!(w && w.p && !w.loop && kamerBij(w.p) === "kwaliteit"); }
+  function labelDruk() {
+    var druk = { kwaliteit: willemThuis(), jij: PLEK.spel.some(function (x) { var w = bezet[x.k]; return w && el[w] && !el[w].loop; }) };
+    Object.keys(kamerLabels).forEach(function (id) { kamerLabels[id].classList.toggle("is-druk", !!(gloedNu[id] || druk[id])); });
   }
   var ontwarT = 0;
   function laterOntwarren() { clearTimeout(ontwarT); ontwarT = setTimeout(ontwar, 40); }
-  function aankomst(id, houding) {
+  function aankomst(id, houding, kijk) {
     var e = el[id], t = lid(id);
+    // Kijk naar waar je bent (het bord, de tafel); op het scherm is dat links of rechts.
+    if (kijk && e.p) { var sx = (kijk[0] - e.p[0]) - (kijk[1] - e.p[1]); if (Math.abs(sx) > 0.05) e.dir = sx > 0 ? 1 : -1; }
     rustPose(e);
     klasse(e, houding, t.staat === "wacht" ? " is-wacht" : "");
     e.kaart.style.transform = e.bal.style.transform = naar(e.p);
     e.kaart.style.zIndex = laatste.indexOf(id) >= 0 ? 2600 : 2400;
     lichten();
+    zetTeller();
     laterOntwarren();
     setTimeout(function () { if (!e.loop) e.kaart.classList.remove("is-weg"); }, 60);
   }
 
-  // ── Loopjes: naar een collega, naar Bram, koffie halen, iets neerleggen bij jouw bureau, printen. Daarna terug. ──
+  // ── Loopjes: naar een collega, naar Bram, koffie halen, iets op het bord "Voor jou" in Kwaliteit leggen, printen,
+  //    of (wie klaar is of pauze heeft) even naar de Spelletjeskamer. Daarna terug. ──
   function vrij(k) { return !bezet[k]; }
-  function annuleer(e) { if (e.taak && e.taak.sleutel && bezet[e.taak.sleutel] === e.id) delete bezet[e.taak.sleutel]; e.taak = null; }
-  function stuur(t, doel, houding, ballon, blijf, sleutel) {
+  // Pingpong is altijd met z'n tweeën: wie aan tafel staat of erheen loopt, heeft een maat.
+  function speeltPotje(e) { return !!(e.taak && e.taak.maat); }
+  function annuleer(e) {
+    if (!e.taak) return;
+    var taak = e.taak, spel = taak.sleutel && taak.sleutel.indexOf("spel") === 0;
+    if (taak.sleutel && bezet[taak.sleutel] === e.id) delete bezet[taak.sleutel];
+    e.taak = null;
+    var m = taak.maat && el[taak.maat];
+    if (m) {
+      // Stopt de een, dan stopt de ander ook: nooit één persoon alleen aan de pingpong- of voetbaltafel.
+      if (taak.soort === "pp") balletje(false);
+      if (m.taak && m.taak.maat === e.id) {
+        m.taak.maat = null;
+        if (m.taak.fase === "daar") { m.taak.tot = Math.min(m.taak.tot, klok); klasse(m, "staat"); }
+        else naarHuis(lid(m.id), true);
+      }
+    }
+    if (spel) lichten();
+  }
+  function stuur(t, doel, houding, ballon, blijf, sleutel, plek) {
     var e = el[t.id];
+    if (speeltPotje(e)) return null;
     annuleer(e);
     if (sleutel) bezet[sleutel] = t.id;
-    e.taak = { sleutel: sleutel, fase: "heen" };
+    var taak = e.taak = { sleutel: sleutel, fase: "heen" };
     e.laatsteLoop = klok;
+    e.wilNaarHuis = false;
     if (!e.ballonWacht) e.ballonTot = 0;
     loopNaar(e, doel, function () {
-      if (!e.taak) return;
-      e.taak.fase = "daar"; e.taak.tot = klok + blijf;
-      aankomst(t.id, houding);
+      if (e.taak !== taak) return;
+      taak.fase = "daar"; taak.tot = klok + blijf;
+      aankomst(t.id, houding, plek && plek.kijk);
       if (ballon) zeg(t.id, ballon);
+      if (taak.maat) {
+        // Samen spelen: het potje begint pas als ze er allebei staan.
+        var m = el[taak.maat];
+        if (m.taak && m.taak.maat === t.id && m.taak.fase === "daar") {
+          taak.tot = m.taak.tot = klok + 11 + Math.random() * 5;
+          if (taak.soort === "pp") { klasse(e, "staat speelt"); klasse(m, "staat speelt"); balletje(true); }
+        } else taak.tot = klok + 25;
+      }
     });
+    return taak;
   }
-  function naarHuis(t) {
+  function naarHuis(t, dwing) {
     var e = el[t.id];
+    // Een potje pingpong maak je eerst af; daarna ga je terug.
+    if (!dwing && speeltPotje(e)) { e.wilNaarHuis = true; return; }
     annuleer(e);
+    e.wilNaarHuis = false;
     if (!e.ballonWacht) e.ballonTot = 0;
     var p = thuis(t), id = t.id;
     if (!e.p || (Math.abs(e.p[0] - p[0]) < 0.01 && Math.abs(e.p[1] - p[1]) < 0.01 && !e.loop)) { e.p = p; zetPlek(e, p); aankomst(id, thuisHouding(t)); return; }
@@ -621,8 +823,7 @@
     var s = PLEK.koffie.filter(function (x) { return x.h !== "rust" && vrij(x.k); });
     if (!s.length) return false;
     s = s[Math.floor(Math.random() * s.length)];
-    stuur(t, s.p, s.h, "Koffie ☕", blijf || 5 + Math.random() * 4, s.k);
-    return true;
+    return !!stuur(t, s.p, s.h, "Koffie ☕", blijf || 5 + Math.random() * 4, s.k);
   }
   function langsCollega(t) {
     var anderen = team.filter(function (x) { return x.id !== t.id && x.id !== "willem" && BUREAU[x.id] && isThuis(el[x.id]) && x.staat !== "pauze" && vrij("col-" + x.id); });
@@ -632,24 +833,80 @@
     var st = BUREAU[c.id].stoel, doel = null;
     [[0.85, 0.3], [-0.85, 0.3], [0, 0.95]].some(function (o) { var q = [st[0] + o[0], st[1] + o[1]], k = cel(q); if (vrijCel(k[0], k[1])) { doel = q; return true; } return false; });
     if (!doel) return false;
-    stuur(t, doel, "staat", "Vraag aan " + c.naam, 2.5 + Math.random() * 2, "col-" + c.id);
-    return true;
+    return !!stuur(t, doel, "staat", "Vraag aan " + c.naam, 2.5 + Math.random() * 2, "col-" + c.id, { kijk: st });
   }
   function plekUit(groep, t, ballon, blijf) {
     var s = PLEK[groep].filter(function (x) { return vrij(x.k); });
     if (!s.length) return false;
-    stuur(t, s[0].p, "staat", ballon, blijf, s[0].k);
-    return true;
+    return !!stuur(t, s[0].p, s[0].h, ballon, blijf, s[0].k, s[0]);
   }
   function naarDressoir(t) {
     var d = DRESSOIR[t.kamer];
     if (!d || !vrij("dr-" + t.kamer)) return false;
-    stuur(t, d.p, "staat", d.printer ? "Printen" : "Map pakken", 2 + Math.random() * 1.5, "dr-" + t.kamer);
+    return !!stuur(t, d.p, "staat", d.printer ? "Printen" : "Map pakken", 2 + Math.random() * 1.5, "dr-" + t.kamer);
+  }
+  // Spelletjeskamer: tafelvoetbal of even op een zitzak. Pingpong plant boodschappenTik zelf (zo'n 10% van de tijd).
+  function spelen(t) {
+    var s = PLEK.spel.slice(4).filter(function (x) { return vrij(x.k); });
+    if (!s.length) return false;
+    s = s[Math.floor(Math.random() * s.length)];
+    return !!stuur(t, s.p, s.h, s.ballon, 7 + Math.random() * 4, s.k, s);
+  }
+  // Resterende looptijd (stilstaan meegeteld), om samen bij de tafel aan te komen.
+  function rest(e) {
+    var L = e.loop, d = L.delen[L.i], r = Math.max(0, L.wacht) + Math.max(0, d.prof.tot - L.t);
+    for (var j = L.i + 1; j < L.delen.length; j++) r += L.delen[j].prof.tot + (L.delen[j].wacht || 0);
+    return r;
+  }
+  // Pingpong ("pp", plekken 0 en 1) en tafelvoetbal ("vb", plekken 2 en 3): altijd met z'n tweeën.
+  function samen(a, b, soort) {
+    var n0 = soort === "pp" ? 0 : 2, pp = PLEK.spel.slice(n0, n0 + 2), ea = el[a.id], eb = el[b.id];
+    if (!vrij(pp[0].k) || !vrij(pp[1].k)) return false;
+    var links = ea.p[0] <= eb.p[0], pa = links ? pp[0] : pp[1], pb = links ? pp[1] : pp[0];
+    var ta = stuur(a, pa.p, pa.h, soort === "pp" ? "Potje pingpong? 🏓" : "Potje tafelvoetbal? ⚽", Infinity, pa.k, pa);
+    var tb = ta && stuur(b, pb.p, pb.h, "Ik doe mee!", Infinity, pb.k, pb);
+    if (!ta || !tb) { if (ta) naarHuis(a, true); return false; }
+    ta.maat = b.id; tb.maat = a.id; ta.soort = tb.soort = soort;
+    // Tegelijk aankomen: wie eerder zou zijn, wacht eerst even.
+    if (ea.loop && eb.loop) { var da = rest(ea), db = rest(eb); if (da < db) ea.loop.wacht = db - da; else eb.loop.wacht = da - db; ea.loop.keek = eb.loop.keek = true; }
     return true;
   }
-  var volgendeLoop = 0, volgendeZeg = 0, volgendeBel = 6;
+  function vrijeMaat(t) {
+    var kan = team.filter(function (x) { return x.id !== t.id && x.id !== "bram" && x.id !== "willem" && x.staat !== "pauze" && x.staat !== "wacht" && isThuis(el[x.id]) && el[x.id].p; });
+    if (!kan.length) return null;
+    var af = function (x) { var p = el[x.id].p, q = el[t.id].p; return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+    kan.sort(function (a, b) { return (b.staat === "klaar") - (a.staat === "klaar") || af(a) - af(b); });
+    return kan[0];
+  }
+  // Het balletje stuitert heen en weer zolang er twee spelers aan tafel staan (één animatie op de compositor).
+  var balEl = null, balAnim = null;
+  function balletje(aanzetten) {
+    if (!aanzetten) { if (balAnim) { balAnim.cancel(); balAnim = null; } if (balEl) balEl.hidden = true; return; }
+    if (reduce || !laag.animate) return;
+    var a = el[bezet[PLEK.spel[0].k]], b = el[bezet[PLEK.spel[1].k]];
+    if (!a || !b || !a.p || !b.p) return;
+    if (!balEl) { balEl = document.createElement("span"); balEl.className = "kd-anker kd-ppbal"; balEl.innerHTML = "<i></i>"; laag.appendChild(balEl); }
+    balEl.hidden = false;
+    balEl.style.zIndex = 100 + Math.round((PINGPONG.x + PINGPONG.y) * 10);
+    var xa = a.p[0] + 0.5, xb = b.p[0] - 0.5, stappen = [];
+    [[xa, xb, PINGPONG.y - 0.12, PINGPONG.y + 0.1], [xb, xa, PINGPONG.y + 0.1, PINGPONG.y - 0.12]].forEach(function (h, n) {
+      for (var i = n ? 1 : 0; i <= 8; i++) {
+        var u = i / 8, st = 0.62, z = u < st ? 1.0 + (0.76 - 1.0) * (u / st) + Math.sin((u / st) * Math.PI) * 0.3 : 0.76 + (1.0 - 0.76) * ((u - st) / (1 - st)) + Math.sin(((u - st) / (1 - st)) * Math.PI) * 0.18;
+        var q = P(h[0] + (h[1] - h[0]) * u, h[2] + (h[3] - h[2]) * u, z);
+        stappen.push({ transform: "translate(" + cq(q[0]) + "," + cq(q[1]) + ")" });
+      }
+    });
+    if (balAnim) balAnim.cancel();
+    balAnim = balEl.animate(stappen, { duration: 2300, iterations: Infinity });
+    if (!aan) balAnim.pause();
+  }
+  var volgendeLoop = 0, volgendeZeg = 0, volgendeBel = 6, volgendPotje = 10, volgendVoetbal = 50;
   function boodschappenTik() {
-    team.forEach(function (t) { var e = el[t.id]; if (e.taak && e.taak.fase === "daar" && klok >= e.taak.tot) naarHuis(t); });
+    team.forEach(function (t) {
+      var e = el[t.id];
+      if (e.taak && e.taak.fase === "daar" && klok >= e.taak.tot) naarHuis(t, true);
+      else if (e.wilNaarHuis && !e.loop && !speeltPotje(e)) naarHuis(t);
+    });
     // Ballonnen die verlopen, verdwijnen; nieuwe krijgen een plekje.
     if (klok >= ontwarOm) { ontwarOm = klok + 1.2; ontwar(); }
     if (klok >= volgendeBel && isThuis(el.karel) && lid("karel").staat === "bezig") { volgendeBel = klok + 14 + Math.random() * 8; bel(); zeg("karel", "Nieuw bericht"); }
@@ -663,12 +920,35 @@
     if (lopend >= 3) { volgendeLoop = klok + 1; return; }
     var kan = team.filter(function (t) { var e = el[t.id]; return t.id !== "bram" && t.id !== "willem" && t.staat !== "pauze" && isThuis(e) && klok - (e.laatsteLoop || -99) > 14; });
     if (!kan.length) { volgendeLoop = klok + 1; return; }
+    // Pingpong: zo vaak dat er in elke 4 minuten minstens twee potjes zijn (ruim 10% van de tijd); tafelvoetbal af en toe.
+    // Alleen als er plek is voor twee lopers.
+    var soort = klok >= volgendPotje ? "pp" : klok >= volgendVoetbal ? "vb" : null;
+    // Is er een potje aan de beurt maar lopen er nog meer dan één? Dan geen nieuw loopje plannen, maar even wachten
+    // tot er plek is voor de twee spelers (anders komt een potje bijna nooit aan bod).
+    if (soort && lopend > 1) return;
+    if (soort && lopend <= 1 && vrij(PLEK.spel[soort === "pp" ? 0 : 2].k) && vrij(PLEK.spel[soort === "pp" ? 1 : 3].k)) {
+      var spelers = kan.filter(function (x) { return x.staat !== "wacht"; }), klaarRij = spelers.filter(function (x) { return x.staat === "klaar"; }), bron = klaarRij.length ? klaarRij : spelers;
+      // Liefst iemand die dichtbij de Spelletjeskamer zit (korter lopen), uit de drie dichtstbijzijnden.
+      var tafel = soort === "pp" ? [PINGPONG.x, PINGPONG.y] : [VOETBAL.x, VOETBAL.y], af = function (x) { var p = el[x.id].p || tafel; return Math.hypot(p[0] - tafel[0], p[1] - tafel[1]); };
+      bron = bron.slice().sort(function (a, b) { return af(a) - af(b); }).slice(0, 3);
+      var t1 = bron[Math.floor(Math.random() * bron.length)], m = t1 && vrijeMaat(t1);
+      if (m && samen(t1, m, soort)) {
+        if (soort === "pp") volgendPotje = klok + 70 + Math.random() * 15; else volgendVoetbal = klok + 75 + Math.random() * 30;
+        volgendeLoop = klok + 4; return;
+      }
+      if (soort === "pp") volgendPotje = klok + 6; else volgendVoetbal = klok + 6;
+    }
     var t = kan[Math.floor(Math.random() * kan.length)], r = Math.random(), gelukt;
-    if (r < 0.3) gelukt = koffieHalen(t);
-    else if (r < 0.55) gelukt = langsCollega(t);
-    else if (r < 0.7) gelukt = plekUit("jarvis", t, "Overleg met Bram", 2.5 + Math.random() * 1.5);
-    else if (r < 0.85) gelukt = plekUit("bord", t, "Stukken voor jou", 1.8);
-    else gelukt = naarDressoir(t);
+    if (r < 0.28) gelukt = koffieHalen(t);
+    else if (r < 0.5) gelukt = langsCollega(t);
+    else if (r < 0.64) gelukt = plekUit("jarvis", t, "Overleg met Bram", 2.5 + Math.random() * 1.5);
+    else if (r < 0.8) gelukt = plekUit("bord", t, BORDTEKST[Math.floor(Math.random() * BORDTEKST.length)], 1.8);
+    else if (r < 0.9) gelukt = naarDressoir(t);
+    else {
+      // Wie klaar is of pauze heeft, gaat even naar de Spelletjeskamer (tafelvoetbal of een zitzak).
+      var rustig = team.filter(function (x) { var e = el[x.id]; return (x.staat === "klaar" || x.staat === "pauze") && x.id !== "bram" && x.id !== "willem" && isThuis(e) && klok - (e.laatsteLoop || -99) > 14; });
+      gelukt = rustig.length ? spelen(rustig[Math.floor(Math.random() * rustig.length)]) : naarDressoir(t);
+    }
     if (!gelukt) gelukt = langsCollega(t) || koffieHalen(t);
     volgendeLoop = klok + (lopend < 1 ? 1 : lopend < 2 ? 2.5 : 4.5 + Math.random() * 3);
   }
@@ -688,14 +968,15 @@
     laterOntwarren();
   }
 
-  // ── Extra's: een envelop vliegt naar jouw bureau, Karel krijgt een belletje, +1 bij Klaar ──
+  // ── Extra's: een envelop vliegt naar het bord "Voor jou" in Kwaliteit, Karel krijgt een belletje, +1 bij Klaar ──
   var belEl = (function () {
     var b = BUREAU.karel, q = P(b.x + b.b / 2, b.y + 0.2, 1.75), s = document.createElement("span");
     s.className = "kd-bel"; s.style.left = ((q[0] / VB.b) * 100).toFixed(2) + "%"; s.style.top = ((q[1] / VB.h) * 100).toFixed(2) + "%";
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16h15.4L18 12.6V9a6 6 0 0 0-6-6z" fill="#F6C27A"/><circle cx="12" cy="19" r="2.2" fill="#F6C27A"/></svg>';
     laag.appendChild(s); return s;
   })();
-  function bel() { if (!aan || reduce) return; belEl.classList.remove("is-aan"); void belEl.offsetWidth; belEl.classList.add("is-aan"); }
+  // Opnieuw laten rinkelen zonder layout op te vragen: klasse eraf, twee beelden later er weer op.
+  function bel() { if (!aan || reduce) return; belEl.classList.remove("is-aan"); requestAnimationFrame(function () { requestAnimationFrame(function () { belEl.classList.add("is-aan"); }); }); }
   function envelop(id) {
     var e = el[id];
     if (!aan || reduce || !e.p || !laag.animate) return;
@@ -750,7 +1031,7 @@
     gekozenId = id; terugFocus = vanKnop || null;
     vulInfo(t); info.hidden = false;
     team.forEach(function (x) { el[x.id].pop.classList.toggle("is-gekozen", x.id === id); if (wieKnop[x.id]) wieKnop[x.id].classList.toggle("is-gekozen", x.id === id); });
-    if (mobiel()) naarKamer(KAMER_VOLG.indexOf(t.id === "willem" && el.willem.p ? kamerBij(el.willem.p) : t.kamer));
+    if (mobiel()) naarKamer(KAMER_VOLG.indexOf(t.id === "willem" && el.willem.p ? kamerBij(el.willem.p) : t.kamer), true);
     if (vanKnop) info.querySelector("[data-kd-info-dicht]").focus({ preventScroll: true });
   }
   function sluitInfo() {
@@ -768,51 +1049,168 @@
   root.addEventListener("keydown", function (e) { if (e.key === "Escape") sluitInfo(); });
 
   // ── Telefoon: het kantoor uitvergroot, kamer voor kamer (vegen of de pijltjes), met namen erbij ──
+  // De overgang is één transform op het podium (alleen tijdens het glijden een eigen laag); de lopende mensen staan zolang
+  // even stil, zodat de telefoon alleen het glijden hoeft te doen. Namen worden vooraf voor de nieuwe kamer geplaatst, dus
+  // tijdens het glijden verspringt of knippert er niets. Vegen volgt je vinger; omhoog of omlaag vegen scrolt de pagina.
   var venster = root.querySelector("[data-kd-venster]");
   var kamerNav = root.querySelector("[data-kd-kamers]");
+  var naamEl = kamerNav && kamerNav.querySelector(".kd-kamers__naam");
+  var kamerNaamEl = kamerNav && kamerNav.querySelector("[data-kd-kamernaam]");
+  var kamerNrEl = kamerNav && kamerNav.querySelector("[data-kd-kamernr]");
   var KAMER_VOLG = ["klantcontact", "verkoop", "administratie", "kwaliteit", "personeel", "leiding", "koffie", "jij", "brein"];
-  var ZOOM = 3, kamerNr = 0;
+  var ZOOM = 3, kamerNr = 0, DUUR = 340;
   var mq = window.matchMedia("(max-width: 719.98px)");
   function mobiel() { return mq.matches; }
   function kamerBij(p) { for (var i = 0; i < KAMERS.length; i++) { var k = KAMERS[i]; if (p[0] >= k.x0 - 0.4 && p[0] <= k.x1 + 0.4 && p[1] >= k.y0 - 0.4 && p[1] <= k.y1 + 0.4) return k.id; } return "koffie"; }
-  function naarKamer(n) {
+  function inDeKamer(p, k) { return !!p && p[0] >= k.x0 - 0.1 && p[0] <= k.x1 + 0.1 && p[1] >= k.y0 - 0.1 && p[1] <= k.y1 + 0.1; }
+  // podXY: waar het podium staat of naartoe glijdt (px); vanXY: waar het vandaan kwam (alleen tijdens een overgang);
+  // sleepXY: waar je vinger het podium had gelaten. raam: de maten van het venster (alleen bij het wisselen opgemeten).
+  var podXY = null, vanXY = null, sleepXY = null, podB = 0, overgangT = 0, ontwarRaf = 0, glijdtTot = 0, lopenStil = false;
+  var raam = { ox: 0, oy: 0, w: 0, h: 0 };
+  function doelVoor(n) {
+    // De Spelletjeskamer staat iets lager in beeld (minder lege vloer onderin).
+    var k = K[KAMER_VOLG[n]], c = P((k.x0 + k.x1) / 2, (k.y0 + k.y1) / 2, k.id === "jij" ? 1.8 : 0.9);
+    // offsetLeft/-Top: waar het podium in het venster ligt zonder transform (de bovenrand heeft margin-top: -4%).
+    var W = venster.clientWidth, Hv = venster.clientHeight, breed = W * ZOOM, hoog = breed * VB.h / VB.b, ox = podium.offsetLeft, oy = podium.offsetTop;
+    raam = { ox: ox, oy: oy, w: W, h: Hv };
+    var x = W / 2 - (c[0] / VB.b) * breed - ox, y = Hv / 2 - (c[1] / VB.b) * breed - oy;
+    return { xy: [Math.round(Math.min(-ox, Math.max(W - breed - ox, x))), Math.round(Math.min(-oy, Math.max(Hv - hoog - oy, y)))], breed: breed };
+  }
+  function tr(xy) { return "translate3d(" + xy[0] + "px," + xy[1] + "px,0)"; }
+  function zetPodium(xy, glij) {
+    podium.classList.toggle("is-glijdt", !!glij);
+    podium.style.transform = tr(xy);
+  }
+  function huidigXY() {
+    // Alleen tijdens het glijden staat het podium ergens tussenin; anders is het gewoon podXY (geen stijl opvragen).
+    if (podXY && performance.now() > glijdtTot && !wisselAnim) return podXY.slice();
+    var m = getComputedStyle(podium).transform;
+    if (!m || m === "none") return podXY ? podXY.slice() : [0, 0];
+    var v = m.match(/-?[\d.]+(?:e-?\d+)?/g).map(Number);
+    return v.length === 6 ? [v[4], v[5]] : [v[12], v[13]];
+  }
+  // Tijdens glijden en slepen staan de lopers even stil (de klok loopt niet door), daarna gaat alles verder.
+  function pauzeLopen() { lopenStil = true; cancelAnimationFrame(raf); raf = 0; }
+  function hervatLopen() { if (!lopenStil) return; lopenStil = false; wek(); }
+  // Ligt de nieuwe kamer aan de "verkeerde" kant (je veegt naar links, maar de kamer ligt rechts), dan schuift het beeld
+  // eerst mee met je vinger en vervaagt, en komt de nieuwe kamer van de andere kant binnen. Alleen transform en opacity.
+  var wisselAnim = null;
+  function wissel(van, doel, r) {
+    var W = raam.w, uit = [van[0] - r * W * 0.22, van[1]], bin = [doel[0] + r * W * 0.22, doel[1]];
+    podium.classList.remove("is-glijdt");
+    podium.classList.add("is-wisselt");
+    podium.style.transform = tr(doel);
+    wisselAnim = podium.animate([
+      { offset: 0, transform: tr(van), opacity: 1, easing: "cubic-bezier(.4,0,1,1)" },
+      { offset: 0.4, transform: tr(uit), opacity: 0 },
+      { offset: 0.4, transform: tr(bin), opacity: 0, easing: "cubic-bezier(0,0,.2,1)" },
+      { offset: 1, transform: tr(doel), opacity: 1 }
+    ], { duration: DUUR + 20 });
+    wisselAnim.onfinish = function () { wisselAnim = null; podium.classList.remove("is-wisselt"); };
+  }
+  // Wie is er nu in deze kamer (stilstaand, ook bezoekers en Willem)? Kwaliteit zonder Willem: "Willem op ronde".
+  function inKamer(k) { return team.filter(function (t) { var e = el[t.id]; return !e.loop && inDeKamer(e.p, k); }).length; }
+  var tellerTekst = "";
+  function zetTeller() {
+    if (!kamerNrEl || !podXY || !mobiel()) return;
+    var k = K[KAMER_VOLG[kamerNr]], hier = inKamer(k);
+    var t = (k.id === "kwaliteit" && !willemThuis() ? "Willem op ronde · " : hier ? hier + (hier === 1 ? " assistent · " : " assistenten · ") : "") + (kamerNr + 1) + " van " + KAMER_VOLG.length;
+    if (t !== tellerTekst) { tellerTekst = t; kamerNrEl.textContent = t; }
+  }
+  function naarKamer(n, vloeiend) {
     if (!venster || !mobiel()) return;
+    var richting = n > kamerNr ? 1 : n < kamerNr ? -1 : 0;
     kamerNr = (n + KAMER_VOLG.length) % KAMER_VOLG.length;
-    var k = K[KAMER_VOLG[kamerNr]], c = P((k.x0 + k.x1) / 2, (k.y0 + k.y1) / 2, 0.9);
-    var W = venster.clientWidth, Hv = venster.clientHeight, breed = W * ZOOM;
-    podium.style.width = breed + "px";
-    var x = W / 2 - (c[0] / VB.b) * breed, y = Hv / 2 - (c[1] / VB.b) * breed;
-    var minX = W - breed, minY = Hv - breed * VB.h / VB.b;
-    podium.style.transform = "translate(" + Math.round(Math.min(0, Math.max(minX, x))) + "px," + Math.round(Math.min(0, Math.max(minY, y))) + "px)";
+    var k = K[KAMER_VOLG[kamerNr]];
+    if (podB !== venster.clientWidth * ZOOM) { podB = venster.clientWidth * ZOOM; podium.style.width = podB + "px"; }
+    var d = doelVoor(kamerNr);
+    var glij = !!(vloeiend && !reduce && podXY && podium.animate);
+    var van = glij ? (sleepXY || huidigXY()) : null;
+    sleepXY = null;
+    if (wisselAnim) { wisselAnim.cancel(); wisselAnim = null; podium.classList.remove("is-wisselt"); }
+    podium.classList.remove("is-sleept");
+    podXY = d.xy;
+    // Volgende = het beeld schuift naar links (zoals bladeren). Klopt de ligging niet, dan de wissel hierboven.
+    if (glij && richting && (podXY[0] - van[0]) * richting > 24) { vanXY = null; wissel(van, podXY, richting); }
+    else { vanXY = glij ? van : null; zetPodium(podXY, glij); }
+    glijdtTot = glij ? performance.now() + DUUR + 40 : 0;
     if (kamerNav) {
-      var hier = team.filter(function (t) { return (t.id === "willem" ? kamerBij(el.willem.p || [0, 0]) : (el[t.id].bank ? "koffie" : t.kamer)) === k.id; }).length;
-      kamerNav.querySelector("[data-kd-kamernaam]").textContent = k.naam;
-      kamerNav.querySelector("[data-kd-kamernr]").textContent = (hier ? hier + (hier === 1 ? " assistent · " : " assistenten · ") : "") + (kamerNr + 1) + " van " + KAMER_VOLG.length;
+      kamerNaamEl.textContent = k.naam;
+      zetTeller();
+      if (glij && naamEl.animate) naamEl.animate([{ opacity: 0.3, transform: "translateX(" + (richting * 14) + "px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,.8,.24,1)" });
     }
-    laterOntwarren();
+    clearTimeout(overgangT);
+    cancelAnimationFrame(ontwarRaf);
+    if (glij) {
+      pauzeLopen();
+      // Namen pas plaatsen als het glijden al loopt (dan hapert de overgang niet); klaar = nog één keer voor alleen de nieuwe kamer.
+      ontwarRaf = requestAnimationFrame(function () { ontwarRaf = requestAnimationFrame(ontwar); });
+      overgangT = setTimeout(eindeOvergang, DUUR + 80);
+    } else { ontwar(); hervatLopen(); }
+  }
+  function eindeOvergang() {
+    clearTimeout(overgangT);
+    podium.classList.remove("is-glijdt");
+    vanXY = null;
+    ontwar();
+    hervatLopen();
   }
   function zetWeergave() {
     if (!venster) return;
     if (mobiel()) naarKamer(kamerNr);
-    else { podium.style.width = ""; podium.style.transform = ""; }
+    else { podXY = vanXY = sleepXY = null; podB = 0; podium.classList.remove("is-glijdt", "is-sleept", "is-wisselt"); podium.style.width = ""; podium.style.transform = ""; hervatLopen(); }
     laterOntwarren();
   }
   if (kamerNav) {
-    kamerNav.querySelector("[data-kd-vorige]").addEventListener("click", function () { naarKamer(kamerNr - 1); });
-    kamerNav.querySelector("[data-kd-volgende]").addEventListener("click", function () { naarKamer(kamerNr + 1); });
+    kamerNav.querySelector("[data-kd-vorige]").addEventListener("click", function () { naarKamer(kamerNr - 1, true); });
+    kamerNav.querySelector("[data-kd-volgende]").addEventListener("click", function () { naarKamer(kamerNr + 1, true); });
   }
   if (venster) {
-    var tx0 = null, ty0 = null;
-    venster.addEventListener("touchstart", function (e) { var t = e.touches[0]; tx0 = t.clientX; ty0 = t.clientY; }, { passive: true });
-    venster.addEventListener("touchend", function (e) {
-      if (tx0 === null) return;
-      var t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0; tx0 = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) naarKamer(kamerNr + (dx < 0 ? 1 : -1));
+    // Vegen: na 8 px weten we of het zijwaarts is (kamer wisselen) of omhoog/omlaag (de pagina scrolt, wij doen niets).
+    var vx0 = null, vy0 = null, vt0 = 0, zijwaarts = null, vegDx = 0, vegRaf = 0, vegBasis = null;
+    var vegPlek = function (dx) { var w = raam.w || venster.clientWidth; return [Math.round(vegBasis[0] + Math.max(-w * 0.3, Math.min(w * 0.3, dx * 0.5))), vegBasis[1]]; };
+    var vegFrame = function () { vegRaf = 0; if (!vegBasis) return; sleepXY = vegPlek(vegDx); zetPodium(sleepXY, false); };
+    var vegStop = function () { vx0 = null; cancelAnimationFrame(vegRaf); vegRaf = 0; };
+    venster.addEventListener("touchstart", function (e) {
+      if (!mobiel() || e.touches.length !== 1) { vegStop(); return; }
+      var t = e.touches[0]; vx0 = t.clientX; vy0 = t.clientY; vt0 = e.timeStamp; zijwaarts = null; vegDx = 0; vegBasis = null; sleepXY = null;
     }, { passive: true });
+    venster.addEventListener("touchmove", function (e) {
+      if (vx0 === null) return;
+      if (e.touches.length !== 1) { var was = zijwaarts && vegBasis; vegStop(); if (was) naarKamer(kamerNr, true); return; }
+      var t = e.touches[0], dx = t.clientX - vx0, dy = t.clientY - vy0;
+      if (zijwaarts === null) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        zijwaarts = Math.abs(dx) > Math.abs(dy);
+        if (!zijwaarts) { vegStop(); return; }
+        if (!reduce && podXY) {
+          vegBasis = huidigXY();
+          if (wisselAnim) { wisselAnim.cancel(); wisselAnim = null; podium.classList.remove("is-wisselt"); }
+          glijdtTot = 0; clearTimeout(overgangT); vanXY = null;
+          podium.classList.add("is-sleept");
+          pauzeLopen();
+        }
+      }
+      vegDx = dx;
+      if (vegBasis && !vegRaf) vegRaf = requestAnimationFrame(vegFrame);
+    }, { passive: true });
+    venster.addEventListener("touchend", function (e) {
+      if (vx0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - vx0, dy = t.clientY - vy0, snel = Math.abs(dx) / Math.max(1, e.timeStamp - vt0) > 0.3;
+      var was = zijwaarts; vegStop();
+      if (!was) return;
+      // Het glijden begint precies waar het podium nu staat (de laatst getekende sleepstand): geen sprong bij loslaten.
+      if (vegBasis && !sleepXY) sleepXY = vegBasis.slice();
+      if ((Math.abs(dx) > 50 || (snel && Math.abs(dx) > 24)) && Math.abs(dx) > Math.abs(dy)) naarKamer(kamerNr + (dx < 0 ? 1 : -1), true);
+      else if (vegBasis) naarKamer(kamerNr, true);
+      vegBasis = null;
+    }, { passive: true });
+    venster.addEventListener("touchcancel", function () { var was = zijwaarts && vegBasis; vegStop(); if (was) naarKamer(kamerNr, true); vegBasis = null; }, { passive: true });
   }
   if (mq.addEventListener) mq.addEventListener("change", zetWeergave);
-  podium.addEventListener("transitionend", function (e) { if (e.target === podium && e.propertyName === "transform") ontwar(); });
-  window.addEventListener("resize", function () { if (mobiel()) naarKamer(kamerNr); });
+  podium.addEventListener("transitionend", function (e) { if (e.target === podium && e.propertyName === "transform" && vanXY) eindeOvergang(); });
+  var laatsteB = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth === laatsteB) return; laatsteB = window.innerWidth; if (mobiel()) naarKamer(kamerNr); });
 
   var laatste = [];
   function bijwerken() {
@@ -822,10 +1220,9 @@
     podium.querySelector("[data-kd-bord]").classList.toggle("is-aan", wacht > 0);
     podium.querySelector("[data-kd-bordpoel]").classList.toggle("is-aan", wacht > 0);
     var kaarten = "";
-    for (var i = 0; i < wacht; i++) { var x = BORD.x0 + 0.3 + i * 0.85; kaarten += '<polygon class="kd-bordkaart" points="' + pts([[x, BORD.y + 0.01, 1.14], [x + 0.62, BORD.y + 0.01, 1.14], [x + 0.62, BORD.y + 0.01, 1.5], [x, BORD.y + 0.01, 1.5]]) + '"/>'; }
+    for (var i = 0; i < wacht; i++) { var x = BORD.x0 + 0.3 + i * 0.85; kaarten += '<polygon class="kd-bordkaart" points="' + pts([[x, BORD.y + 0.01, 0.6], [x + 0.62, BORD.y + 0.01, 0.6], [x + 0.62, BORD.y + 0.01, 1.12], [x, BORD.y + 0.01, 1.12]]) + '"/>'; }
     podium.querySelector("[data-kd-bordkaarten]").innerHTML = kaarten;
     laterOntwarren();
-    tellerEl.textContent = String(wacht);
     wachtEl.textContent = String(wacht);
     var bezig = team.filter(function (t) { return t.staat === "bezig" || t.staat === "ronde" || t.staat === "inleveren"; }).length;
     var pauze = team.filter(function (t) { return t.staat === "pauze"; }).length;
@@ -857,61 +1254,85 @@
 
   // Naamkaartjes en ballonnen: nooit over elkaar en nooit over een kamernaam. Per kaartje een paar plekken proberen;
   // het vorige plekje heeft voorrang, zodat niets verspringt. Een ballon die nergens past, wacht even.
+  // Eerst alles opmeten, dan rekenen, dan pas schrijven: zo kost dit hooguit één layout (nooit heen en weer).
+  function maatVan(n) { var t = n.textContent, c = n.__m; if (!c || c[2] !== t || c[3] !== mq.matches) c = n.__m = [n.offsetWidth, n.offsetHeight, t, mq.matches]; return c; }
+  function zetTf(n, tf) { if (n.__tf !== tf) { n.__tf = tf; n.style.transform = tf; } }
   function ontwar() {
-    var pod = podium.getBoundingClientRect();
-    if (!pod.width) return;
-    // Op de telefoon zie je maar één kamer (het venster): wat daar niet helemaal in past, tonen we niet. Geen halve woorden
-    // van de buurkamers tegen de rand.
-    var tel = mobiel() && venster;
-    if (tel) { var vr = venster.getBoundingClientRect(); pod = { left: Math.max(pod.left, vr.left), right: Math.min(pod.right, vr.right), top: Math.max(pod.top, vr.top), bottom: Math.min(pod.bottom, vr.bottom), width: pod.width }; }
-    var heel = function (r) { return r.left >= pod.left + 2 && r.right <= pod.right - 2 && r.top >= pod.top + 2 && r.bottom <= pod.bottom - 2; };
-    Object.keys(kamerLabels).forEach(function (id) { var l = kamerLabels[id]; l.classList.remove("is-buiten"); if (tel && !heel(l.getBoundingClientRect())) l.classList.add("is-buiten"); });
-    bordLabel.classList.toggle("is-buiten", !!tel && !heel(bordLabel.getBoundingClientRect()));
-    var tpx = (pod.width * T * FIG) / VB.b;
-    var vast = Object.keys(kamerLabels).filter(function (id) { return !kamerLabels[id].classList.contains("is-buiten"); }).map(function (id) { return kamerLabels[id].getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    // 1. Lezen
+    var pr = podium.getBoundingClientRect();
+    if (!pr.width) return;
+    var tel = !!(mobiel() && venster && podXY), kamer = tel ? K[KAMER_VOLG[kamerNr]] : null;
+    var lab = Object.keys(kamerLabels).map(function (id) { var r = kamerLabels[id].getBoundingClientRect(); return { id: id, r: { left: r.left - pr.left, top: r.top - pr.top, right: r.right - pr.left, bottom: r.bottom - pr.top, width: r.width } }; });
+    var kaartjesAan = getComputedStyle(el.karel.kaart).display !== "none";
+    var namen = kaartjesAan ? team.filter(function (t) { var e = el[t.id]; return !e.kaart.hidden && !e.loop && e.p; }) : [];
+    var maxB = tel ? 2 : 3;
+    var kandidaten = team.filter(function (t) { var e = el[t.id]; return e.ballonTot > klok && !e.loop && e.p; }).sort(function (a, b) { return el[b.id].ballonNr - el[a.id].ballonNr; }).slice(0, maxB + 2);
+    var mN = {}, mB = {};
+    namen.forEach(function (t) { mN[t.id] = maatVan(el[t.id].naamEl); });
+    kandidaten.forEach(function (t) { mB[t.id] = maatVan(el[t.id].bal.firstChild); });
+
+    // 2. Rekenen (alles in px ten opzichte van het podium)
+    var schaal = pr.width / VB.b, tpx = T * FIG * schaal;
+    var plek = function (p) { var q = P(p[0], p[1], 0); return { left: q[0] * schaal, top: q[1] * schaal }; };
+    // Op de telefoon zie je één kamer: alleen wie daar is krijgt een naam, en alleen de naam van die kamer staat erbij.
+    var venst = function (xy) { var l = -(raam.ox + xy[0]), t = -(raam.oy + xy[1]); return { left: Math.max(0, l), top: Math.max(0, t), right: Math.min(pr.width, l + raam.w), bottom: Math.min(pr.height, t + raam.h) }; };
+    var pod = tel ? venst(podXY) : { left: 0, top: 0, right: pr.width, bottom: pr.height }, vis = pod;
+    if (tel && vanXY) { var v2 = venst(vanXY); vis = { left: Math.min(pod.left, v2.left), top: Math.min(pod.top, v2.top), right: Math.max(pod.right, v2.right), bottom: Math.max(pod.bottom, v2.bottom) }; }
+    var past = function (r, w) { return r.left >= w.left + 2 && r.right <= w.right - 2 && r.top >= w.top + 2 && r.bottom <= w.bottom - 2; };
+    var hoofdIn = function (a) { return past({ left: a.left - 0.72 * tpx, right: a.left + 0.72 * tpx, top: a.top - 2.42 * tpx, bottom: a.top - 0.96 * tpx }, pod); };
+    var hier = function (e) { return !tel || (inDeKamer(e.p, kamer) && hoofdIn(plek(e.p))); };
+    var labUit = {};
+    lab.forEach(function (l) { labUit[l.id] = tel && (l.id !== kamer.id || !past(l.r, vis)); });
+    var vast = lab.filter(function (l) { return !labUit[l.id] && l.r.width > 0; }).map(function (l) { return l.r; });
     var raakt = function (a, b) { return a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom + 2 && b.top < a.bottom + 2; };
     var overlap = function (a, b) { return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); };
-    var gezet = [];
-    function kies(n, a, opties, voorkeur, moet) {
-      var w = n.offsetWidth, h = n.offsetHeight, lijst = opties(w, h);
+    var gezet = [], doen = [];
+    function kies(n, a, maat, opties, voorkeur, moet) {
+      var w = maat[0], h = maat[1], lijst = opties(w, h), alles = vast.concat(gezet);
       var volgorde = [voorkeur].concat(lijst.map(function (_, i) { return i; }).filter(function (i) { return i !== voorkeur; }));
-      var beste = null, minst = 1e12;
+      var beste = null, minst = 1e12, reserve = null;
       for (var k = 0; k < volgorde.length; k++) {
         var o = lijst[volgorde[k]], r = { left: a.left + o[0], top: a.top + o[1], right: a.left + o[0] + w, bottom: a.top + o[1] + h };
-        var binnen = r.left >= pod.left + 2 && r.right <= pod.right - 2 && r.top >= pod.top + 2 && r.bottom <= pod.bottom - 2;
-        var botst = vast.concat(gezet).some(function (b) { return raakt(r, b); });
+        var binnen = past(r, pod), botst = alles.some(function (b) { return raakt(r, b); });
         if (binnen && !botst) { beste = { i: volgorde[k], r: r, o: o }; break; }
+        // Tijdens een overgang houdt wie al stond zijn plekje (geen sprong terwijl het glijdt).
+        if (!reserve && vis !== pod && !botst && past(r, vis)) reserve = { i: volgorde[k], r: r, o: o };
         if (!moet) continue;
-        var m = vast.concat(gezet).reduce(function (s, b) { return s + overlap(r, b); }, 0) + (binnen ? 0 : 1e6);
+        var m = alles.reduce(function (s2, b) { return s2 + overlap(r, b); }, 0) + (binnen ? 0 : 1e6);
         if (m < minst) { minst = m; beste = { i: volgorde[k], r: r, o: o }; }
       }
+      if (reserve && (!beste || !past(beste.r, pod))) beste = reserve;
       if (!beste) return null;
-      n.style.transform = "translate(" + beste.o[0].toFixed(1) + "px," + beste.o[1].toFixed(1) + "px)";
-      var zicht = !tel || heel(beste.r);
-      n.classList.toggle("is-buiten", !zicht);
+      var zicht = !tel || past(beste.r, vis);
+      doen.push([n, "translate(" + beste.o[0].toFixed(1) + "px," + beste.o[1].toFixed(1) + "px)", !zicht]);
       if (zicht) gezet.push(beste.r);
       return beste.i;
     }
-    team.filter(function (t) { var e = el[t.id]; return !e.kaart.hidden && !e.loop && getComputedStyle(e.kaart).display !== "none"; }).forEach(function (t) {
+    var naamUit = [];
+    namen.forEach(function (t) {
       var e = el[t.id];
-      e.optie = kies(e.naamEl, e.kaart.getBoundingClientRect(), function (w, h) { return [[-w / 2, 0.1 * tpx], [-w / 2, -2.9 * tpx - h], [0.5 * tpx, -0.35 * tpx], [-w - 0.5 * tpx, -0.35 * tpx], [-w / 2, 0.1 * tpx + h + 3], [0.8 * tpx, -1.7 * tpx - h / 2], [-w - 0.8 * tpx, -1.7 * tpx - h / 2], [-w / 2, 0.1 * tpx + 2 * (h + 3)]]; }, e.optie, true);
+      if (!hier(e)) { naamUit.push(e.naamEl); return; }
+      e.optie = kies(e.naamEl, plek(e.p), mN[t.id], function (w, h) { return [[-w / 2, 0.1 * tpx], [-w / 2, -2.9 * tpx - h], [0.5 * tpx, -0.35 * tpx], [-w - 0.5 * tpx, -0.35 * tpx], [-w / 2, 0.1 * tpx + h + 3], [0.8 * tpx, -1.7 * tpx - h / 2], [-w - 0.8 * tpx, -1.7 * tpx - h / 2], [-w / 2, 0.1 * tpx + 2 * (h + 3)]]; }, e.optie, true);
     });
-    // Ballonnen: alleen wie stilstaat; de nieuwste eerst; op de telefoon geen.
-    var max = window.matchMedia("(max-width: 719.98px)").matches ? 2 : 3;
-    var kandidaten = team.filter(function (t) { var e = el[t.id]; return e.ballonTot > klok && !e.loop; }).sort(function (a, b) { return el[b.id].ballonNr - el[a.id].ballonNr; });
-    var zicht = 0;
-    team.forEach(function (t) {
-      var e = el[t.id], idx = kandidaten.indexOf(t), toon = false;
-      if (idx >= 0 && idx < max + 2 && zicht < max) {
-        var hoog = e.hond ? 1.6 : 2.75;
-        var i = kies(e.bal.firstChild, e.bal.getBoundingClientRect(), function (w, h) { var y0 = -hoog * tpx - h - 6, y1 = y0 - h - 6; return [[-w / 2, y0], [-w * 0.2, y0 + 4], [-w * 0.8, y0 + 4], [-w / 2, y1], [-w * 0.1, y1], [-w * 0.9, y1], [0.55 * tpx, -1.9 * tpx - h / 2], [-w - 0.55 * tpx, -1.9 * tpx - h / 2]]; }, e.balOptie || 0, false);
-        if (i !== null) { e.balOptie = i; toon = true; zicht++; e.bal.firstChild.classList.toggle("is-staart", i === 0); }
-      }
-      e.bal.classList.toggle("is-zicht", toon);
+    // Ballonnen: alleen wie stilstaat (op de telefoon: wie in deze kamer is); de nieuwste eerst.
+    var zichtB = 0, toon = {};
+    kandidaten.forEach(function (t) {
+      var e = el[t.id];
+      if (zichtB >= maxB || !hier(e)) return;
+      var hoog = e.hond ? 1.6 : 2.75;
+      var i = kies(e.bal.firstChild, plek(e.p), mB[t.id], function (w, h) { var y0 = -hoog * tpx - h - 6, y1 = y0 - h - 6; return [[-w / 2, y0], [-w * 0.2, y0 + 4], [-w * 0.8, y0 + 4], [-w / 2, y1], [-w * 0.1, y1], [-w * 0.9, y1], [0.55 * tpx, -1.9 * tpx - h / 2], [-w - 0.55 * tpx, -1.9 * tpx - h / 2]]; }, e.balOptie || 0, false);
+      if (i !== null) { e.balOptie = i; toon[t.id] = true; zichtB++; }
     });
+
+    // 3. Schrijven
+    lab.forEach(function (l) { kamerLabels[l.id].classList.toggle("is-buiten", labUit[l.id]); });
+    naamUit.forEach(function (n) { n.classList.add("is-buiten"); });
+    doen.forEach(function (d) { zetTf(d[0], d[1]); d[0].classList.toggle("is-buiten", d[2]); });
+    team.forEach(function (t) { var e = el[t.id]; if (toon[t.id]) e.bal.firstChild.classList.toggle("is-staart", e.balOptie === 0); e.bal.classList.toggle("is-zicht", !!toon[t.id]); });
   }
   var rT = 0;
-  window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(ontwar, 150); });
+  var rB = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth === rB) return; rB = window.innerWidth; clearTimeout(rT); rT = setTimeout(ontwar, 150); });
 
   // Bram zegt iets: de zin verschijnt woord voor woord.
   var bramEl = root.querySelector("[data-kd-bram]");
@@ -983,12 +1404,17 @@
     if (s[5] && bramEl) zegBram(s[5]);
     if (t.id === "willem") zeg("willem", s[3]);
     else if (t.id === "bram") zeg("bram", s[3]);
-    else if (s[1] === "klaar") { klaarEl.textContent = String(++klaar); plusEen(); if (!koffieHalen(t)) naarHuis(t); }
+    else if (s[1] === "klaar") { klaarEl.textContent = String(++klaar); plusEen(); if (!speeltPotje(e) && !(Math.random() < 0.3 && spelen(t)) && !koffieHalen(t)) naarHuis(t); }
     else if (s[1] === "inleveren") { if (!plekUit("jarvis", t, s[3], 2.5)) naarHuis(t); }
-    else if (s[1] === "wacht") { envelop(t.id); zeg(t.id, "Wacht op jou", true); if (e.taak && e.taak.fase !== "heen") naarHuis(t); }
+    else if (s[1] === "wacht") {
+      envelop(t.id); zeg(t.id, "Wacht op jou", true);
+      // Er wacht iets op jou: een potje wordt netjes afgemaakt (beide spelers stoppen zo), daarna terug naar het bureau.
+      if (speeltPotje(e) && e.taak.fase === "daar") e.taak.tot = Math.min(e.taak.tot, klok + 1.5);
+      if (e.taak && e.taak.fase !== "heen") naarHuis(t);
+    }
     else if (s[1] === "bezig") {
       if (!isThuis(e) || was === "pauze") naarHuis(t);
-      zeg(t.id, s[3]);
+      if (!speeltPotje(e)) zeg(t.id, s[3]);
       if (t.id === "karel") bel();
     }
     bijwerken();
@@ -1004,6 +1430,7 @@
       if (nu) e.kaart.classList.add("is-weg");
       else { e.kaart.style.transform = naar(e.p); e.kaart.classList.remove("is-weg"); }
     });
+    if (balAnim) { if (nu) balAnim.play(); else balAnim.pause(); }
     if (nu) wek(); else { cancelAnimationFrame(raf); raf = 0; ontwarStil(); }
     knop.setAttribute("aria-pressed", nu ? "false" : "true");
     knop.textContent = nu ? "Animaties uit" : "Animaties aan";
@@ -1021,7 +1448,8 @@
   begin();
   zetWeergave();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ontwar);
-  if (reduce) { speel(false); return; }
+  // Minder beweging gevraagd: stil beeld, en dan ook geen knop die animaties belooft.
+  if (reduce) { speel(false); knop.hidden = true; knop.style.display = "none"; return; }
   if ("IntersectionObserver" in window) {
     speel(false);
     new IntersectionObserver(function (e) {

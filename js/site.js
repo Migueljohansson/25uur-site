@@ -507,6 +507,8 @@ function afspraakPostKoppen(basis) {
     g += '<g class="dial__hand"><line x1="500" y1="500" x2="500" y2="90" stroke="rgba(125,211,252,.35)" stroke-width="1.2"/><circle cx="500" cy="90" r="4" fill="#7DD3FC"/></g>';
     svg.innerHTML = defs + g;
     host.appendChild(svg);
+    // Buiten beeld staat de klok stil: een draaiende svg-groep kost elk beeld een layout (merkbaar op zwakke telefoons).
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { host.classList.toggle("is-stil", !en[0].isIntersecting); }).observe(host);
   });
 
   /* ---------- Sterren/tijdsdeeltjes in de hero ---------- */
